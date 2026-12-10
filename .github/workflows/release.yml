@@ -15,8 +15,8 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -47,12 +47,12 @@ jobs:
       - name: Build the Microsoft Store package
         if: steps.store.outputs.ready == 'true'
         run: npx electron-builder --win appx --x64 --publish never
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: windows
           path: dist/Limber-Windows-Setup.exe
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: steps.store.outputs.ready == 'true'
         with:
           name: microsoft-store-package
@@ -62,8 +62,8 @@ jobs:
   mac:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -78,7 +78,7 @@ jobs:
             codesign --verify --deep --strict "dist/$dir/Limber.app"
             ditto -c -k --keepParent "dist/$dir/Limber.app" "dist/Limber-Mac-$name.zip"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: mac
           path: dist/Limber-Mac-*.zip
@@ -89,12 +89,12 @@ jobs:
     needs: [windows, mac]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
         with:
           name: windows
           path: out
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v6
         with:
           name: mac
           path: out
