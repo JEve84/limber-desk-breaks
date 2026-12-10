@@ -18,26 +18,51 @@
     "appId": "app.limber.deskbreaks",
     "productName": "Limber",
     "copyright": "© 2026 jthenerd",
-    "files": ["main.js", "preload.js", "app/**", "build/icon-win.png", "build/tray.png", "build/tray@2x.png", "!app/fonts/*.txt"],
-    "extraResources": [{ "from": "app/fonts", "to": "font-licences", "filter": ["*.txt"] }],
-    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "build/icon-win.png",
+      "build/tray.png",
+      "build/tray@2x.png",
+      "!app/fonts/*.txt"
+    ],
+    "extraResources": [
+      {
+        "from": "app/fonts",
+        "to": "font-licences",
+        "filter": [
+          "*.txt"
+        ]
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
     "mac": {
       "category": "public.app-category.healthcare-fitness",
       "icon": "build/icon.png",
       "identity": null,
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
-      "extendInfo": { "NSAppSleepDisabled": true, "LSMultipleInstancesProhibited": true }
+      "extendInfo": {
+        "NSAppSleepDisabled": true,
+        "LSMultipleInstancesProhibited": true
+      }
     },
-    "win": { "icon": "build/icon.ico" },
+    "win": {
+      "icon": "build/icon.ico"
+    },
     "appx": {
-      "identityName": "PASTE_PACKAGE_IDENTITY_NAME",
-      "publisher": "CN=PASTE_PUBLISHER_ID",
-      "publisherDisplayName": "PASTE_PUBLISHER_DISPLAY_NAME",
+      "identityName": "J-Eve.LimberDeskBreaks",
+      "publisher": "CN=15E6C8AB-83C0-4B46-B7BE-251792BE1E18",
+      "publisherDisplayName": "J-Eve",
       "displayName": "Limber Desk Breaks",
       "applicationId": "Limber",
       "backgroundColor": "#ffd23f",
-      "languages": ["en-GB"],
+      "languages": [
+        "en-GB"
+      ],
       "addAutoLaunchExtension": true,
       "showNameOnTiles": false,
       "artifactName": "Limber-Store-${version}.${ext}"
