@@ -1,0 +1,109 @@
+# Builds Limber for Windows and Mac. When you push a version tag (for example v1.2.0),
+# it also publishes a GitHub Release with the downloads attached.
+# See docs/RELEASING.md for the step-by-step guide.
+name: Build and release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check the tag matches the version in package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          want="v$(node -p "require('./package.json').version")"
+          if [ "$want" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but package.json says $want. Make them match."
+            exit 1
+          fi
+      - run: npm ci
+      - name: Build the Windows app
+        run: npm run build:win
+      - name: Make the installer
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          $v = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" /V2 "/DVERSION=$v" installer\windows.nsi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the Microsoft Store details
+        id: store
+        shell: bash
+        run: |
+          if node scripts/check-store-ids.js; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Build the Microsoft Store package
+        if: steps.store.outputs.ready == 'true'
+        run: npx electron-builder --win appx --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/Limber-Windows-Setup.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.store.outputs.ready == 'true'
+        with:
+          name: microsoft-store-package
+          path: dist/*.appx
+          if-no-files-found: error
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the Mac apps (Apple silicon and Intel)
+        run: npm run build:mac
+      - name: Sign for personal use and zip
+        run: |
+          for pair in "mac-arm64:AppleSilicon" "mac:Intel"; do
+            dir="${pair%%:*}"; name="${pair##*:}"
+            codesign --force --deep --sign - "dist/$dir/Limber.app"
+            codesign --verify --deep --strict "dist/$dir/Limber.app"
+            ditto -c -k --keepParent "dist/$dir/Limber.app" "dist/Limber-Mac-$name.zip"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: dist/Limber-Mac-*.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: out
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac
+          path: out
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            out/Limber-Windows-Setup.exe out/Limber-Mac-AppleSilicon.zip out/Limber-Mac-Intel.zip \
+            --title "Limber ${GITHUB_REF_NAME#v}" \
+            --notes-file docs/release-notes.md \
+            --generate-notes
