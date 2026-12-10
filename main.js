@@ -1,7 +1,7 @@
 // Limber desk breaks: the desktop shell for Windows (installer and Microsoft Store) and macOS.
 // The app itself is app/index.html; this file adds the tray or menu bar item,
 // notifications, mini mode and starting at login.
-const { app, BrowserWindow, Tray, Menu, Notification, nativeImage, ipcMain, screen, shell } = require('electron');
+const { app, BrowserWindow, Tray, Menu, Notification, nativeImage, ipcMain, screen, shell, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -94,6 +94,8 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  // No spell check, so Limber never downloads dictionaries: it stays fully offline.
+  try { session.defaultSession.setSpellCheckerEnabled(false); if (!isMac) session.defaultSession.setSpellCheckerLanguages([]); } catch (e) {}
   appMenu();
   createWindow();
   let ti;

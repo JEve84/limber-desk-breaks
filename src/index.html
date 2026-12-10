@@ -14,7 +14,7 @@
    PICTURE: big countdown ring with Limber, a bendy coral character, swaying inside
    COLOUR+TYPE: sunshine yellow field, ink, coral accent; Rubik for numbers and titles, Inter for text
    LAYOUT: one tool card: ring + controls on top, today's stats and settings below */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#15120e);--ink:light-dark(#1d1a16,#f6efe2);--field:light-dark(#ffd23f,#2b2412);--card:light-dark(#fff,#211d17);--coral:light-dark(#e2412b,#ff6a4d);--coral2:light-dark(#b52e1c,#d9482f);--mute:light-dark(#5f574a,#b9ad98);--line:light-dark(#1d1a161f,#f6efe21f);--track:light-dark(#1d1a1618,#f6efe218)}
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#15120e);--ink:light-dark(#1d1a16,#f6efe2);--field:light-dark(#ffd23f,#2b2412);--card:light-dark(#fff,#211d17);--coral:light-dark(#e2412b,#ff6a4d);--coral2:light-dark(#b52e1c,#d9482f);--glow:light-dark(#ffffff,#fff3c4);--mute:light-dark(#5f574a,#b9ad98);--line:light-dark(#1d1a161f,#f6efe21f);--track:light-dark(#1d1a1618,#f6efe218)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
@@ -45,7 +45,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .lede{font-size:17px}.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--ink);color:var(--field);margin-bottom:12px}
 .dots{display:flex;gap:6px;margin:14px 0}.dots i{flex:1;height:6px;border-radius:3px;background:var(--track)}.dots i.on{background:var(--ink)}.dots i.now{background:var(--coral)}
-.how{font-size:17px}.kofi{font-size:15px;margin:-.4em 0 1.1em}.kofi a{color:inherit;font-weight:600;text-underline-offset:3px}.side{font-weight:600;color:var(--coral)}
+.how{font-size:17px}.src{font-size:14px;margin:-.5em 0 1.1em;color:var(--mute)}.src a{color:inherit;font-weight:600;text-underline-offset:3px}.src b{color:var(--ink)}
+.kofi{font-size:15px;margin:-.4em 0 1.1em}.kofi a{color:inherit;font-weight:600;text-underline-offset:3px}.side{font-weight:600;color:var(--coral)}
 .prev{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
 .prev li{display:flex;justify-content:space-between;gap:12px;min-width:0;border-bottom:1px solid var(--line);padding:6px 0}.prev b{font-weight:600}.prev span{color:var(--mute);white-space:nowrap}
 [hidden]{display:none!important}
@@ -62,7 +63,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
  .panel>h2,#clock{grid-column:2;grid-row:2;align-self:start}
  .stage.brk{grid-template-columns:124px minmax(0,1fr)}.brk .ring{width:124px}.brk .ring .who{inset:9%}
  .panel h2{font-size:22px}#clock{font-size:34px}#moveClock{font-size:40px;margin-top:4px}
- .panel p,.how{font-size:14px;margin:.7em 0 .8em;max-width:none}.dots{margin:12px 0 4px}
+ .panel p,.how{font-size:14px;margin:.7em 0 .8em;max-width:none}.panel .src{font-size:13px;margin:-.3em 0 .8em}.dots{margin:12px 0 4px}
  .btns{gap:6px}.btns button{flex:1 1 auto;min-height:36px;padding:0 12px;font-size:14px}
  .prev{max-height:176px;overflow-y:auto;overflow-x:hidden;font-size:14px;margin-bottom:12px}.prev li{padding:3px 0}
  main.band{display:none}#settings{padding:16px 14px}
@@ -107,6 +108,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
     <div class="dots" id="dots"></div>
     <div class="num" id="moveClock">0:30</div>
     <p class="how"><span id="moveHow"></span> <span class="side" id="sideMsg"></span></p>
+    <p class="src" id="moveSrc"></p>
     <div class="btns"><button class="go" id="holdBtn">Pause</button><button id="nextBtn">Next move</button><button id="endBtn">End break</button></div>
    </div>
 
@@ -175,10 +177,42 @@ label.c input{flex:none;width:22px;height:22px;accent-color:var(--coral)}
   </div>
   <div class="note" id="goalNote" style="margin-top:16px"></div>
   <p class="note" id="runNote" style="margin-top:8px"></p>
-  <p class="note" style="margin-top:8px">Limber version 1.2.0 · Free to use. If it helps, you can <a href="https://ko-fi.com/jthenerd" target="_blank" rel="noopener" style="color:inherit;font-weight:600">buy me a coffee on Ko-fi</a>.</p>
+  <p class="note" style="margin-top:8px">Limber version 1.3.0 · <button class="linkbtn" id="healthBtn">Health guidance</button> · Free to use. If it helps, you can <a href="https://ko-fi.com/jthenerd" target="_blank" rel="noopener" style="color:inherit;font-weight:600">buy me a coffee on Ko-fi</a>.</p>
   <div class="setfoot"><button class="go" id="setDone">Done</button></div>
  </div>
 </section>
+
+<style>
+.linkbtn{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}.linkbtn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hello{position:fixed;inset:0;z-index:50;background:rgba(20,16,12,.55);display:grid;place-items:center;padding:16px}
+.hbox{background:var(--bg);color:var(--ink);width:min(100%,600px);max-height:calc(100vh - 32px);overflow:auto;border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hbox h2{font-size:clamp(24px,4vw,32px);margin-bottom:8px}.hbox p{margin:.5em 0;font-size:16px}.hbox ul{margin:.3em 0 .8em;padding-left:1.2em;font-size:15px}.hbox li{margin:.2em 0}
+.hbox h3{font-size:17px;margin:14px 0 2px;font-family:Inter,system-ui,sans-serif;font-weight:600}.hbox .btns{margin-top:16px}
+.hbox .stop{background:var(--field);border-radius:12px;padding:10px 14px;margin:12px 0}
+@media(max-width:480px){.hello{padding:8px}.hbox{max-height:calc(100vh - 16px);padding:16px}.hbox p,.hbox ul{font-size:14px}}
+</style>
+<div class="hello" id="hello" role="dialog" aria-modal="true" aria-labelledby="helloT" hidden>
+ <div class="hbox">
+  <h2 id="helloT">Before you start</h2>
+  <p>Limber suggests gentle stretches and light exercise for general wellbeing. It isn't medical advice, and it doesn't replace advice from a doctor or physiotherapist.</p>
+  <h3>Check with a health professional first if you:</h3>
+  <ul>
+   <li>have pain, an injury, or a condition affecting your joints, muscles, back or neck</li>
+   <li>have had recent surgery or a joint replacement</li>
+   <li>are pregnant or have recently given birth</li>
+   <li>have a heart condition, high blood pressure, osteoporosis, or problems with balance or dizziness</li>
+   <li>are unsure whether a move is right for you</li>
+  </ul>
+  <h3>While you move</h3>
+  <ul>
+   <li>Stretch to a mild, comfortable tension, never to pain, and don't bounce.</li>
+   <li>Skip any move that doesn't suit you, and follow anything your doctor or physio has told you.</li>
+   <li>Each move shows where it comes from. Most are based on public guidance from the NHS and other health organisations.</li>
+  </ul>
+  <div class="stop"><b>Stop straight away</b> if you feel pain, dizziness or faintness, chest pain, unusual breathlessness, or numbness or tingling. If symptoms don't go away, get medical advice (in the UK, NHS 111). In an emergency, call your local emergency number (999 in the UK).</div>
+  <div class="btns"><button class="go" id="helloOk">I understand, let's start</button></div>
+ </div>
+</div>
 
 <script>
 const LimberFig=(()=>{
@@ -248,7 +282,7 @@ const LimberFig=(()=>{
  const r=d=>d*Math.PI/180,dir=(a,l)=>[Math.sin(r(a))*l,Math.cos(r(a))*l],add=(p,q,k=1)=>[p[0]+q[0]*k,p[1]+q[1]*k],F=n=>n.toFixed(1);
  const ln=(a,b,w,c)=>`<line x1="${F(a[0])}" y1="${F(a[1])}" x2="${F(b[0])}" y2="${F(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
  const dot=(p,rr,c)=>`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${F(rr)}" fill="${c}"/>`;
- function draw(p){
+ function geo(p){
   const up=[Math.sin(r(p.t)),-Math.cos(r(p.t))],perp=[Math.cos(r(p.t)),Math.sin(r(p.t))];
   const hip=[p.hx,p.hy],neck=add(hip,up,48*p.nk),mid=add(add(hip,up,24*p.nk),perp,p.cv);
   const sb=add(add(hip,up,42*p.nk),[0,p.sh]),sL=add(sb,perp,-p.sw),sR=add(sb,perp,p.sw);
@@ -266,12 +300,41 @@ const LimberFig=(()=>{
   if(p.gk>.5){const k=add(lR[1],[lR[2][0]-lR[1][0],lR[2][1]-lR[1][1]],.35);tL=add(k,[-2,0]);tR=k}
   if(p.hb>.5){tL=add(add(head,hp,-15),hu,2);tR=add(add(head,hp,-13),hu,-1)}
   const aL=arm(sL,p.L,tL),aR=arm(sR,p.R,tR);
+  return{p,hip,neck,mid,sL,sR,head,hu,hp,aL,aR,lL,lR};
+ }
+ // Body areas Limber can light up: each is a list of segments [from,to] (the same point twice = a spot).
+ const AREAS=G=>{const W=a=>(a.w=1,a),T=[W([G.hip,G.mid]),W([G.mid,G.neck])],U=[W([G.mid,G.neck])];return{
+  neck:[W([G.neck,G.head])],eyes:[W([G.head,G.head])],shoulders:[[G.sL,G.sR],[G.sL,G.sL],[G.sR,G.sR]],chest:U,upperback:U,lowerback:[W([G.hip,G.mid])],torso:T,side:T,core:T,
+  arms:[[G.aL[0],G.aL[1]],[G.aL[1],G.aL[2]],[G.aR[0],G.aR[1]],[G.aR[1],G.aR[2]]],upperarms:[[G.aL[0],G.aL[1]],[G.aR[0],G.aR[1]]],upperarmR:[[G.aR[0],G.aR[1]]],
+  forearms:[[G.aL[1],G.aL[2]],[G.aR[1],G.aR[2]]],hands:[[G.aL[2],G.aL[2]],[G.aR[2],G.aR[2]]],hips:[[G.hip,G.hip]],
+  thighs:[[G.lL[0],G.lL[1]],[G.lR[0],G.lR[1]]],thighL:[[G.lL[0],G.lL[1]]],thighR:[[G.lR[0],G.lR[1]]],
+  shins:[[G.lL[1],G.lL[2]],[G.lR[1],G.lR[2]]],shinL:[[G.lL[1],G.lL[2]]],ankles:[[G.lL[2],G.lL[3]],[G.lR[2],G.lR[3]]],ankleR:[[G.lR[2],G.lR[3]]]}};
+ // Points an arrow can follow, from the start pose to the end pose.
+ const KPN=['handL','handR','elbowL','elbowR','footL','footR','kneeL','kneeR','head','hip','shoulderR'];
+ const KP=G=>[G.aL[2],G.aR[2],G.aL[1],G.aR[1],G.lL[3],G.lR[3],G.lL[1],G.lR[1],G.head,G.hip,G.sR];
+ function arrowSvg(a,b,c,alpha,both){
+  let d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(d[0],d[1]);if(L<3||alpha<.02)return'';
+  if(L<24){const m0=[(a[0]+b[0])/2,(a[1]+b[1])/2],u=[d[0]/L,d[1]/L];a=add(m0,u,-12);b=add(m0,u,12);d=[b[0]-a[0],b[1]-a[1]];L=24}
+  let n=[-d[1]/L,d[0]/L];const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  if((m[0]-c[0])*n[0]+(m[1]-c[1])*n[1]<0)n=[-n[0],-n[1]];
+  const off=13,A=add(a,n,off),B=add(b,n,off),Q=add([(A[0]+B[0])/2,(A[1]+B[1])/2],n,Math.min(18,L*.28));
+  const tip=(P,Cp)=>{const v=[P[0]-Cp[0],P[1]-Cp[1]],l=Math.hypot(v[0],v[1])||1,u=[v[0]/l,v[1]/l],w=[-u[1],u[0]];
+   return `<path d="M${F(P[0])} ${F(P[1])} L${F(P[0]-u[0]*8+w[0]*5)} ${F(P[1]-u[1]*8+w[1]*5)} L${F(P[0]-u[0]*8-w[0]*5)} ${F(P[1]-u[1]*8-w[1]*5)} Z" fill="var(--ink)"/>`};
+  return `<g opacity="${F(alpha*.8)}"><path d="M${F(A[0])} ${F(A[1])} Q${F(Q[0])} ${F(Q[1])} ${F(B[0])} ${F(B[1])}" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${both?'5 5':'none'}"/>${tip(B,Q)}${both?tip(A,Q):''}</g>`}
+ function draw(p,o2){
+  const G=geo(p),{hip,neck,mid,head,hu,hp,aL,aR,lL,lR}=G;
   const C='var(--coral)',D=p.fd>.5?'var(--coral2)':C,I='var(--ink)';
   let o=`<line x1="18" y1="189" x2="182" y2="189" stroke="${I}" stroke-opacity=".14" stroke-width="2"/>`;
   if(p.cs>.02)o+=`<g opacity="${F(p.cs*.3)}" fill="${I}"><rect x="58" y="98" width="7" height="58" rx="3"/><rect x="58" y="150" width="56" height="7" rx="3"/><rect x="61" y="156" width="5" height="33"/><rect x="106" y="156" width="5" height="33"/></g>`;
   if(p.cf>.02)o+=`<g opacity="${F(p.cf*.3)}" fill="${I}"><rect x="70" y="88" width="60" height="58" rx="8"/><rect x="64" y="148" width="72" height="8" rx="3"/><rect x="68" y="156" width="5" height="33"/><rect x="127" y="156" width="5" height="33"/></g>`;
   if(p.dr>.02)o+=`<g opacity="${F(p.dr*.3)}" fill="${I}"><rect x="64" y="34" width="8" height="155" rx="2"/><rect x="64" y="34" width="40" height="7" rx="2"/></g>`;
   if(p.ds>.02)o+=`<g opacity="${F(p.ds*.3)}" fill="${I}"><rect x="126" y="118" width="70" height="7" rx="2"/><rect x="186" y="125" width="5" height="64"/></g>`;
+  let segs=[];
+  if(o2&&o2.glow&&o2.glow.length){const A=AREAS(G);for(const k of o2.glow)if(A[k])segs=segs.concat(A[k])}
+  const pulse=o2&&o2.pulse!=null?o2.pulse:1;
+  if(segs.length){
+   o+=`<g filter="url(#lglow)" opacity="${F(.75+.25*pulse)}">`+segs.map(sg=>{const[a,b]=sg,w=sg.w?46:30;return a===b||Math.hypot(a[0]-b[0],a[1]-b[1])<4?dot(a,sg.w?26:17,'var(--glow)'):ln(a,b,w,'var(--glow)')}).join('')+`</g>`;
+  }
   const limb=(pts,c,w)=>pts.slice(1).map((q,i)=>ln(pts[i],q,w,c)).join('');
   o+=limb(aL,D,10)+dot(aL[2],p.hr,D);
   o+=limb(lL.slice(0,3),D,11)+ln(lL[2],lL[3],8,D)+(p.tfl<.6?dot(lL[1],7,D):'');
@@ -283,77 +346,121 @@ const LimberFig=(()=>{
   const m1=add(add(head,hp,p.fx-4+(p.es>.5?0:3)),hu,-5),m2=add(add(head,hp,p.fx+4+(p.es>.5?0:3)),hu,-5),mc=add(add(head,hp,p.fx+(p.es>.5?0:3)),hu,-9);
   o+=`<path d="M${F(m1[0])} ${F(m1[1])} Q${F(mc[0])} ${F(mc[1])} ${F(m2[0])} ${F(m2[1])}" stroke="#1d1a16" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;
   o+=limb(aR,C,10)+dot(aR[2],p.hr,C);
-  return '<g transform="translate(10 14) scale(.9)">'+o+'</g>'}
- const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,T=650;
+  if(segs.length)o+=`<g opacity="${F(.3+.22*pulse)}">`+segs.filter(sg=>!(sg.w&&sg[0]===sg[1])).map(sg=>{const[a,b]=sg;return a===b||Math.hypot(a[0]-b[0],a[1]-b[1])<4?dot(a,6,'#fff'):ln(a,b,sg.w?12:5,'#fff')}).join('')+`</g>`;
+  if(o2&&o2.arrow)o+=arrowSvg(o2.arrow.a,o2.arrow.b,o2.arrow.c,o2.arrow.alpha,o2.arrow.both);
+  return '<defs><filter id="lglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><g transform="translate(10 14) scale(.9)">'+o+'</g>'}
+ const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
  const rm=matchMedia('(prefers-reduced-motion: reduce)');
- let key='idle',t0=performance.now(),raf=0,g=null;
- function frameAt(fr,ms){const cyc=fr.reduce((a,x)=>a+x.hold+T,0);let t=ms%cyc;
-  for(let i=0;i<fr.length;i++){const x=fr[i];if(t<x.hold)return x.p;t-=x.hold;if(t<T)return mix(x.p,fr[(i+1)%fr.length].p,ease(t/T));t-=T}return fr[0].p}
- function loop(now){g=g||document.getElementById('figG');if(!g)return;const fr=M[key]||M.idle;
-  g.innerHTML=draw(rm.matches?fr[Math.min(1,fr.length-1)].p:frameAt(fr,now-t0));if(!rm.matches)raf=requestAnimationFrame(loop)}
- function play(k){if(k===key&&raf)return;key=M[k]?k:'idle';t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
- return{play,draw,M}
+ let key='idle',t0=performance.now(),raf=0,g=null,cur=null;
+ // Build a timeline for a move: stretches hold their start and end positions longer and move more slowly.
+ function timeline(k,o2){
+  const base=M[k]||M.idle,kind=o2&&o2.kind,pin=o2&&o2.pin,stretch=kind==='s'||kind==='e';
+  const fr=base.map(x=>({p:x.p,hold:!kind?x.hold:stretch?Math.max(x.hold*1.5,900):x.hold*1.15}));
+  const T=!kind?650:stretch?950:650;
+  // Arrows: one for each move into a held position, following the point that travels furthest.
+  const arrows=fr.map((x,i)=>{const nx=fr[(i+1)%fr.length];if(!kind||nx.hold<700||fr.length<2)return null;
+   const A=KP(geo(x.p)),B=KP(geo(nx.p)),Gc=geo(x.p);let bi=-1,bd=0;A.forEach((a,j)=>{const d=Math.hypot(B[j][0]-a[0],B[j][1]-a[1]);if(d>bd&&(!pin||KPN[j]===pin)){bd=d;bi=j}});
+   return bd>=(pin?3:6)?{a:A[bi],b:B[bi],c:Gc.mid}:null});
+  let loopArrow=null;
+  if(kind&&!arrows.some(Boolean)&&fr.length>1){const A=KP(geo(fr[0].p));let bi=-1,bd=0,B=null;for(let f=1;f<fr.length;f++){const Bf=KP(geo(fr[f].p));A.forEach((a,j)=>{const d=Math.hypot(Bf[j][0]-a[0],Bf[j][1]-a[1]);if(d>bd&&(!pin||KPN[j]===pin)){bd=d;bi=j;B=Bf}})}if(bd>=(pin?3:6))loopArrow={a:A[bi],b:B[bi],c:geo(fr[0].p).mid,both:true}}
+  return{fr,T,arrows,loopArrow,glow:o2&&o2.glow||null,kind}}
+ function frameAt(tl,ms){const{fr,T}=tl;const cyc=fr.reduce((a,x)=>a+x.hold+T,0);let t=ms%cyc;
+  for(let i=0;i<fr.length;i++){const x=fr[i];
+   if(t<x.hold){const ar=tl.arrows[i];return{p:x.p,arrow:ar?{...ar,alpha:Math.max(0,Math.min(1,(t-x.hold*.35)/(x.hold*.5)))}:null}}
+   t-=x.hold;
+   if(t<T){const ar=tl.arrows[i];return{p:mix(x.p,fr[(i+1)%fr.length].p,ease(t/T)),arrow:ar?{...ar,alpha:1-ease(t/T)*.85}:null}}
+   t-=T}
+  return{p:fr[0].p,arrow:null}}
+ function loop(now){g=g||document.getElementById('figG');if(!g||!cur)return;
+  const ms=now-t0,pulse=.5+.5*Math.sin(ms/420);
+  if(rm.matches){const i=Math.min(1,cur.fr.length-1),a0=cur.arrows[0]||cur.loopArrow;g.innerHTML=draw(cur.fr[i].p,{glow:cur.glow,pulse:1,arrow:a0?{...a0,alpha:1}:null});return}
+  const f=frameAt(cur,ms);
+  g.innerHTML=draw(f.p,{glow:cur.glow,pulse,arrow:f.arrow||(cur.loopArrow?{...cur.loopArrow,alpha:1}:null)});
+  raf=requestAnimationFrame(loop)}
+ function play(k,o2){const id=k+'|'+(o2?JSON.stringify(o2):'');if(id===key&&(raf||rm.matches))return;key=id;cur=timeline(M[k]?k:'idle',o2);t0=performance.now();cancelAnimationFrame(raf);raf=0;raf=requestAnimationFrame(loop)}
+ return{play,draw,M,timeline,frameAt,geo}
 })();
 </script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const MOVES=[
- {id:'neck',g:'flex',k:'s',n:'Neck tilt',t:30,side:1,h:'Sit tall. Let one ear drop towards your shoulder and breathe slowly. Keep your shoulders down.'},
- {id:'chin',g:'back post',k:'s',n:'Chin tucks',t:30,h:'Look straight ahead and glide your chin back to make a double chin. Hold for two seconds, release, repeat.'},
- {id:'roll',g:'back post swim',k:'s',n:'Shoulder rolls',t:30,h:'Roll your shoulders up, back and down in big slow circles. Halfway through, reverse the direction.'},
- {id:'chest',g:'flex back post swim',k:'s',n:'Chest opener',t:30,h:'Clasp your hands behind your back, straighten your arms and lift your chest. Squeeze your shoulder blades together gently.'},
- {id:'twist',g:'back ski flex post swim',k:'s',n:'Seated twist',t:30,side:1,h:'Sit tall, feet flat. Turn your upper body to one side, holding the back of the chair. Keep your hips facing forward.'},
- {id:'reach',g:'flex back swim',k:'s',n:'Overhead reach and lean',t:30,side:1,h:'Reach one arm overhead and lean gently to the opposite side. Feel the stretch down your side.'},
- {id:'wrist',k:'s',n:'Wrist stretch',t:30,side:1,h:'Arm straight out, palm up. Use your other hand to ease the fingers down and back. Then flip the palm down.'},
- {id:'hands',k:'s',n:'Fists and spreads',t:20,h:'Make tight fists, then spread your fingers as wide as they go. Keep switching.'},
- {id:'fig4',g:'run ski back flex',k:'s',n:'Seated figure four',t:40,side:1,h:'Rest one ankle on the opposite knee. Sit tall and hinge forward slightly until you feel it in your hip.'},
- {id:'ham',g:'run flex back',k:'s',n:'Hamstring reach',t:40,side:1,h:'Slide to the front of your seat, straighten one leg with the heel down, and lean forward from the hips.'},
- {id:'calf',g:'run ski',k:'s',n:'Desk calf stretch',t:30,side:1,h:'Stand with hands on the desk, one foot back with the heel pressed down. Lean in until the back calf stretches.'},
- {id:'hug',g:'back',k:'s',n:'Upper back hug',t:30,h:'Wrap your arms around yourself and round your upper back. Breathe into the space between your shoulder blades.'},
- {id:'sit',g:'ski run',k:'x',n:'Sit to stand',t:40,h:'Stand up from your chair without using your hands, then sit back down slowly. Steady pace.'},
- {id:'push',hard:1,k:'x',n:'Desk press-ups',t:40,h:'Hands on the edge of a sturdy desk, body in a straight line. Lower your chest towards the desk and push back.'},
- {id:'raise',g:'run ski',k:'x',n:'Calf raises',t:40,h:'Stand tall, holding the desk lightly. Rise onto your toes, pause, then lower slowly.'},
- {id:'march',g:'run back',k:'x',n:'March on the spot',t:45,h:'Lift your knees and swing your arms. Get the blood moving.'},
- {id:'legs',g:'ski',k:'x',n:'Seated leg lifts',t:30,side:1,h:'Sit tall and straighten one leg until it is level with the seat. Hold for a moment, then lower slowly.'},
- {id:'blades',g:'back post swim',k:'x',n:'Shoulder blade squeezes',t:30,h:'Arms bent like goalposts. Pull your elbows back and squeeze your shoulder blades, then release.'},
- {id:'plank',hard:1,g:'ski swim',k:'x',n:'Desk plank',t:30,h:'Forearms on a sturdy desk, step your feet back and hold a straight line from your head to your heels.'},
- {id:'hipflex',k:'s',g:'run ski back flex swim',n:'Standing hip flexor stretch',t:40,side:1,h:'Stand side-on with a hand on the desk. Step one foot back, tuck your hips under and bend the front knee a little until the front of the back hip stretches.'},
- {id:'quad',k:'s',g:'run ski flex',n:'Standing quad stretch',t:40,side:1,h:'Hold the desk for balance. Bend one knee and hold that ankle behind you, knees together, hips pressed gently forward.'},
- {id:'ankle',k:'s',g:'run ski swim',n:'Ankle circles',t:30,side:1,h:'Sit tall, lift one foot and draw slow, full circles with your toes. Change direction halfway.'},
- {id:'catcow',k:'s',g:'back flex',n:'Seated cat-cow',t:40,h:'Hands on knees. Breathe in, lift your chest and arch gently. Breathe out, round your back and drop your chin. Slow and smooth.'},
- {id:'tilt',k:'s',g:'back',n:'Pelvic tilts',t:30,h:'Sit tall near the front of the chair. Gently rock your pelvis forward and back, moving your lower back through a small, easy range.'},
- {id:'ext',k:'s',g:'back post',n:'Standing back extension',t:20,h:'Stand with your hands on the back of your hips. Lean back a little and look slightly up, then return. Keep it small and comfortable.'},
- {id:'knee',k:'s',g:'back run flex',n:'Seated knee hug',t:30,side:1,h:'Sit tall and hug one knee towards your chest, keeping the other foot flat on the floor.'},
- {id:'glute',k:'x',g:'run ski back',n:'Glute squeezes',t:30,h:'Standing or seated, squeeze your glutes hard for three seconds, then relax. Keep breathing.'},
- {id:'balance',k:'x',g:'run ski',n:'Single-leg balance',t:40,side:1,h:'Stand by the desk, lift one foot a little and hold steady. Touch the desk only if you need to.'},
- {id:'chair',hard:1,k:'x',g:'ski',n:'Chair pose hold',t:30,h:'Feet hip-width apart, sit back into a quarter squat with your weight in your heels and hold. Hands on the desk if you need them.'},
- {id:'lateral',hard:1,k:'x',g:'ski',n:'Side lunges',t:40,h:'Step wide to one side, bend that knee and sit back with the other leg straight. Push back to standing and alternate sides.'},
- {id:'skater',hard:1,k:'x',g:'ski run',n:'Skater steps',t:40,h:'Step or hop gently from side to side, landing softly on one leg and swinging your arms across your body.'},
- {id:'stack',k:'s',g:'post back',n:'Posture reset',t:30,h:'Sit right back in your chair with your feet flat. Stack your ribs over your hips and your ears over your shoulders, then grow tall through the top of your head. Breathe slowly and hold.'},
- {id:'wallangel',k:'x',g:'post back flex swim',n:'Wall angels',t:40,h:'Stand with your back, head and arms against a wall, elbows bent like goalposts. Slowly slide your arms up and down, keeping them in contact with the wall.'},
- {id:'thor',k:'s',g:'post back flex swim',n:'Upper back extension',t:30,h:'Sit tall with your hands behind your head. Lean back gently over the top of the chair back to open your chest, then return. Move from your upper back, not your lower back.'},
- {id:'door',k:'s',g:'post flex swim',n:'Doorway chest stretch',t:40,h:'Rest your forearms on either side of a doorframe, elbows at shoulder height. Step one foot through and lean gently forward until your chest opens.'},
- {id:'yraise',k:'x',g:'post back ski swim',n:'Y raises',t:30,h:'Sit or stand tall with your thumbs up. Raise your arms into a Y shape above your head, squeezing between your shoulder blades, then lower slowly.'},
- {id:'fold',k:'s',lvl:3,g:'flex run',n:'Standing forward fold',t:45,h:'Feet hip-width apart, knees soft. Hinge from your hips and let your upper body hang, hands towards the floor. Bend your knees as much as you need, then roll up slowly.'},
- {id:'pigeon',k:'s',lvl:3,g:'flex run ski',n:'Desk pigeon stretch',t:45,side:1,h:'Face a sturdy desk. Rest the outside of one shin on the desk with the knee bent. Keep your back long and hinge forward over the shin. Ease off if your knee complains.'},
- {id:'lunge',k:'s',lvl:3,g:'flex run ski post swim',n:'Deep lunge with reach',t:45,side:1,h:'Step into a long lunge with the back knee low. Tuck your hips under and reach both arms overhead until the front of the back hip opens fully.'},
- {id:'widefold',k:'s',lvl:3,g:'flex',n:'Wide-leg forward fold',t:45,h:'Step your feet wide, toes forward. Hinge from your hips with a long back, hands on the floor or a chair, and breathe into the backs of your legs.'},
- {id:'sidebend',k:'s',lvl:3,g:'flex post',n:'Deep standing side bend',t:40,side:1,h:'Stand and cross one foot behind the other. Reach the same-side arm overhead and lean away to stretch your whole side, from hip to fingertips.'},
- {id:'armcircles',k:'x',g:'swim',n:'Arm circles',t:40,h:'Stand tall with your arms out to the sides. Draw small circles forwards, slowly making them bigger, then reverse. Keep your shoulders down and relaxed.'},
- {id:'triceps',k:'s',g:'swim flex',n:'Overhead triceps stretch',t:30,side:1,h:'Reach one arm overhead and bend the elbow so your hand drops behind your neck. Use your other hand to ease the elbow back gently.'},
- {id:'streamline',k:'s',g:'swim post flex',n:'Streamline stretch',t:30,h:'Stand or sit tall. Stack your hands on top of each other overhead, squeeze your arms against your ears and reach as tall as you can. Breathe and hold.'},
- {id:'latdesk',k:'s',g:'swim flex post',n:'Desk lat stretch',t:40,h:'Stand an arm\'s length from the desk with your hands on the edge. Step back and hinge forward, letting your chest sink between your arms until you feel it along your sides.'},
- {id:'pointflex',k:'s',g:'swim run',n:'Toe point and flex',t:30,h:'Sit tall with both legs straight out. Point your toes away as far as they go, hold, then pull them back towards you. Keep switching slowly.'},
- {id:'flutter',k:'x',g:'swim ski',n:'Seated flutter kicks',t:30,h:'Sit near the front of your chair and lean back slightly, holding the seat. Lift both feet a little and kick them up and down in small, quick movements.'},
- {id:'squat',g:'ski run',k:'x',n:'Mini squats',t:40,h:'Feet hip-width apart, hands on hips. Sit back a little way as if reaching for the chair, then stand.'}
+ {id:'neck',a:'neck',src:'nhsFlex',g:'flex',k:'s',n:'Neck tilt',t:30,side:1,h:'Sit tall and look straight ahead. Hold one shoulder down with the opposite hand, then slowly tilt your head away from it. Breathe slowly.'},
+ {id:'chin',a:'neck',src:'ouh',g:'back post',k:'s',n:'Chin tucks',t:30,h:'Sit tall, looking straight ahead. Tuck your chin in until you feel a gentle stretch at the back of your neck, keeping your head level. Hold, relax, repeat.'},
+ {id:'roll',pin:'shoulderR',a:'shoulders',g:'back post swim',k:'s',n:'Shoulder rolls',t:30,h:'Roll your shoulders up, back and down in slow, comfortable circles. Halfway through, reverse the direction.'},
+ {id:'chest',a:'chest shoulders',src:'berks',g:'flex back post swim',k:'s',n:'Chest opener',t:30,h:'Clasp your hands behind your back, straighten your arms and lift your chest. Squeeze your shoulder blades together gently.'},
+ {id:'twist',a:'upperback',src:'nhsSit',g:'back ski flex post swim',k:'s',n:'Seated twist',t:30,side:1,h:'Sit tall with your feet flat. Cross your arms and reach for your shoulders, then turn your upper body to one side as far as is comfortable. Keep your hips facing forward.'},
+ {id:'reach',a:'side',src:'nhsFlex',based:1,g:'flex back swim',k:'s',n:'Overhead reach and lean',t:30,side:1,h:'Reach one arm overhead and lean gently to the opposite side. Feel the stretch down your side.'},
+ {id:'wrist',a:'forearms',src:'ouhDesk',based:1,k:'s',n:'Wrist stretch',t:30,side:1,h:'Arm straight out, palm up. Use your other hand to ease the fingers down and back. Then flip the palm down.'},
+ {id:'hands',a:'hands',src:'vaHand',based:1,k:'s',n:'Fists and spreads',t:20,h:'Gently close your hands into loose fists without squeezing, then open and spread your fingers wide. Keep switching slowly.'},
+ {id:'fig4',a:'hips thighR',c:"Skip this one if you have had a hip replacement or have hip or knee pain.",g:'run ski back flex',k:'s',n:'Seated figure four',t:40,side:1,h:'Rest one ankle on the opposite knee. Sit tall and hinge forward slightly until you feel it in your hip.'},
+ {id:'ham',a:'thighR',src:'bhfStretch',based:1,g:'run flex back',k:'s',n:'Hamstring reach',t:40,side:1,h:'Slide to the front of your seat, straighten one leg with the heel down, and lean forward from the hips.'},
+ {id:'calf',a:'shinL',src:'nhsFlex',based:1,g:'run ski',k:'s',n:'Desk calf stretch',t:30,side:1,h:'Stand with hands on the desk, one foot back with the heel pressed down. Lean in until the back calf stretches.'},
+ {id:'hug',a:'upperback',g:'back',k:'s',n:'Upper back hug',t:30,h:'Wrap your arms around yourself and gently round your upper back. Breathe slowly into the space between your shoulder blades.'},
+ {id:'sit',pin:'hip',a:'thighs hips',src:'nhsStr',g:'ski run',k:'x',n:'Sit to stand',t:40,h:'Stand up from your chair without using your hands, then sit back down slowly. Steady pace.'},
+ {id:'push',a:'chest arms',src:'nhsStr',based:1,c:"Use a wall or a desk that cannot slide.",hard:1,k:'x',n:'Desk press-ups',t:40,h:'Stand at arm\'s length from a wall or a sturdy desk, hands flat at chest height. Keeping your body straight, bend your elbows to lower your chest towards it, then push back.'},
+ {id:'raise',pin:'head',a:'shins',src:'nhsStr',g:'run ski',k:'x',n:'Calf raises',t:40,h:'Stand tall, holding the desk lightly. Rise onto your toes, pause, then lower slowly.'},
+ {id:'march',a:'thighs hips',src:'nhsSit',based:1,g:'run back',k:'x',n:'March on the spot',t:45,h:'Lift your knees and swing your arms. Get the blood moving.'},
+ {id:'legs',a:'thighR',g:'ski',k:'x',n:'Seated leg lifts',t:30,side:1,h:'Sit tall and slowly straighten one leg in front of you. Hold for a moment, then lower it gently.'},
+ {id:'blades',a:'upperback shoulders',src:'ouh',g:'back post swim',k:'x',n:'Shoulder blade squeezes',t:30,h:'Sit tall with your hands on your hips or arms bent like goalposts. Squeeze your shoulder blades together to take your elbows back, hold, then relax.'},
+ {id:'plank',a:'core',c:"Only use a desk that cannot move. Skip it if you have shoulder, wrist or back pain, or high blood pressure.",hard:1,g:'ski swim',k:'x',n:'Desk plank',t:30,h:'Forearms on a sturdy desk, step your feet back and hold a straight line from your head to your heels.'},
+ {id:'hipflex',a:'thighL hips',src:'vaBack',based:1,k:'s',g:'run ski back flex swim',n:'Standing hip flexor stretch',t:40,side:1,h:'Stand side-on with a hand on the desk. Step one foot back, tuck your hips under and bend the front knee a little until the front of the back hip stretches.'},
+ {id:'quad',a:'thighR',src:'cuh',c:"Hold the desk for balance the whole time.",k:'s',g:'run ski flex',n:'Standing quad stretch',t:40,side:1,h:'Hold the desk for balance. Bend one knee and hold that ankle behind you, knees together, hips pressed gently forward.'},
+ {id:'ankle',a:'ankleR',src:'uhcw',k:'s',g:'run ski swim',n:'Ankle circles',t:30,side:1,h:'Sit tall, lift one foot and draw slow, full circles with your toes. Change direction halfway.'},
+ {id:'catcow',pin:'head',a:'torso',src:'southTees',based:1,k:'s',g:'back flex',n:'Seated cat-cow',t:40,h:'Hands on knees. Breathe in, lift your chest and arch gently. Breathe out, round your back and drop your chin. Slow and smooth.'},
+ {id:'tilt',pin:'hip',a:'lowerback',src:'vaBack',based:1,k:'s',g:'back',n:'Pelvic tilts',t:30,h:'Sit tall near the front of the chair. Gently rock your pelvis forward and back, moving your lower back through a small, easy range.'},
+ {id:'ext',pin:'head',a:'lowerback',c:"Keep the movement small. Stop if it causes pain, or tingling down your legs.",k:'s',g:'back post',n:'Standing back extension',t:20,h:'Stand with your hands on the back of your hips. Lean back a little and look slightly up, then return. Keep it small and comfortable.'},
+ {id:'knee',a:'hips lowerback',src:'bhfChair',k:'s',g:'back run flex',n:'Seated knee hug',t:30,side:1,h:'Sit tall and hug one knee towards your chest, keeping the other foot flat on the floor.'},
+ {id:'glute',pin:'hip',a:'hips',k:'x',g:'run ski back',n:'Glute squeezes',t:30,h:'Standing or seated, squeeze your glutes hard for three seconds, then relax. Keep breathing.'},
+ {id:'balance',a:'thighL shinL',src:'nhsBal',c:"Stand close to the desk so you can steady yourself.",k:'x',g:'run ski',n:'Single-leg balance',t:40,side:1,h:'Stand by the desk, lift one foot a little and hold steady. Touch the desk only if you need to.'},
+ {id:'chair',pin:'hip',a:'thighs',c:"Only bend as far as your knees are comfortable.",hard:1,k:'x',g:'ski',n:'Chair pose hold',t:30,h:'Feet hip-width apart, sit back into a quarter squat with your weight in your heels and hold. Hands on the desk if you need them.'},
+ {id:'lateral',a:'thighs hips',c:"Keep the step small and stop if your knees or hips hurt.",hard:1,k:'x',g:'ski',n:'Side lunges',t:40,h:'Step wide to one side, bend that knee and sit back with the other leg straight. Push back to standing and alternate sides.'},
+ {id:'skater',a:'thighs hips',c:"Step rather than hop, and only where there is space and a non-slip floor.",hard:1,k:'x',g:'ski run',n:'Skater steps',t:40,h:'Step from side to side, bringing one foot behind the other and swinging your arms gently across your body. Keep it smooth and controlled.'},
+ {id:'stack',pin:'head',a:'torso neck',src:'posture',k:'s',g:'post back',n:'Posture reset',t:30,h:'Sit right back in your chair with your feet flat. Stack your ribs over your hips and your ears over your shoulders, then grow tall through the top of your head. Breathe slowly and hold.'},
+ {id:'wallangel',a:'shoulders upperback',src:'hlbc',k:'x',g:'post back flex swim',n:'Wall angels',t:40,h:'Stand with your back, head and arms against a wall, elbows bent like goalposts. Slowly slide your arms up and down, keeping them in contact with the wall.'},
+ {id:'thor',a:'upperback chest',src:'berks',based:1,c:"Move from your upper back, and only use a chair that is stable.",k:'s',g:'post back flex swim',n:'Upper back extension',t:30,h:'Sit tall with your hands behind your head. Lean back gently over the top of the chair back to open your chest, then return. Move from your upper back, not your lower back.'},
+ {id:'door',pin:'head',a:'chest shoulders',src:'southTeesDoor',k:'s',g:'post flex swim',n:'Doorway chest stretch',t:40,h:'Rest your forearms on either side of a doorframe, elbows at shoulder height. Step one foot through and lean gently forward until your chest opens.'},
+ {id:'yraise',a:'shoulders upperback',k:'x',g:'post back ski swim',n:'Y raises',t:30,h:'Sit or stand tall with your thumbs up. Raise your arms into a Y shape only as high as is comfortable, squeezing gently between your shoulder blades, then lower slowly.'},
+ {id:'fold',pin:'head',a:'thighs lowerback',c:"Skip this if you have high blood pressure, glaucoma or back problems. Bend your knees and come up slowly so you do not feel dizzy.",k:'s',lvl:3,g:'flex run',n:'Standing forward fold',t:45,h:'Feet hip-width apart, knees soft. Hinge from your hips and let your upper body hang, hands towards the floor. Bend your knees as much as you need, then roll up slowly.'},
+ {id:'pigeon',a:'hips thighR',c:"Skip this if you have knee or hip problems. Only use a sturdy desk at a comfortable height.",k:'s',lvl:3,g:'flex run ski',n:'Desk pigeon stretch',t:45,side:1,h:'Face a sturdy desk. Rest the outside of one shin on the desk with the knee bent. Keep your back long and hinge forward over the shin. Ease off if your knee complains.'},
+ {id:'lunge',pin:'footL',a:'thighL hips',src:'vaBack',based:1,c:"Put something soft under your back knee, and hold the desk for balance.",k:'s',lvl:3,g:'flex run ski post swim',n:'Deep lunge with reach',t:45,side:1,h:'Step into a long lunge with the back knee low. Tuck your hips under and reach both arms overhead until the front of the back hip opens fully.'},
+ {id:'widefold',pin:'head',a:'thighs',c:"Skip this if you have high blood pressure, glaucoma or back problems. Come up slowly.",k:'s',lvl:3,g:'flex',n:'Wide-leg forward fold',t:45,h:'Step your feet wide, toes forward. Hinge from your hips with a long back, hands on the floor or a chair, and breathe into the backs of your legs.'},
+ {id:'sidebend',a:'side',src:'nhsFlex',based:1,c:"Hold the desk if you feel unsteady.",k:'s',lvl:3,g:'flex post',n:'Deep standing side bend',t:40,side:1,h:'Stand and cross one foot behind the other. Reach the same-side arm overhead and lean away to stretch your whole side, from hip to fingertips.'},
+ {id:'armcircles',a:'shoulders',k:'x',g:'swim',n:'Arm circles',t:40,h:'Stand tall with your arms out to the sides. Draw small circles forwards, slowly making them bigger, then reverse. Keep your shoulders down and relaxed.'},
+ {id:'triceps',a:'upperarmR',k:'s',g:'swim flex',n:'Overhead triceps stretch',t:30,side:1,h:'Reach one arm overhead and bend the elbow so your hand drops behind your neck. Use your other hand to ease the elbow back gently.'},
+ {id:'streamline',a:'side upperarms',k:'s',g:'swim post flex',n:'Streamline stretch',t:30,h:'Stand or sit tall. Stack your hands on top of each other overhead, squeeze your arms against your ears and reach as tall as you can. Breathe and hold.'},
+ {id:'latdesk',a:'side upperarms',src:'leeds',k:'s',g:'swim flex post',n:'Desk lat stretch',t:40,h:'Stand an arm\'s length from the desk with your hands on the edge. Step back and hinge forward, letting your chest sink between your arms until you feel it along your sides.'},
+ {id:'pointflex',a:'ankles',src:'nhsSit',k:'s',g:'swim run',n:'Toe point and flex',t:30,h:'Sit tall with both legs straight out. Point your toes away as far as they go, hold, then pull them back towards you. Keep switching slowly.'},
+ {id:'flutter',a:'thighs core',c:"Keep the kicks small and stop if your lower back aches.",k:'x',g:'swim ski',n:'Seated flutter kicks',t:30,h:'Sit near the front of your chair and lean back slightly, holding the seat. Lift both feet a little and kick them up and down in small, quick movements.'},
+ {id:'squat',pin:'hip',a:'thighs hips',src:'nhsStr',g:'ski run',k:'x',n:'Mini squats',t:40,h:'Feet hip-width apart, hands on hips. Sit back a little way as if reaching for the chair, then stand.'}
 ];
 const GOALS={post:'posture',run:'running',ski:'skiing',swim:'swimming',back:'back care',flex:'flexibility'};
 const LVL={1:'gentle',2:'standard',3:'deeper'};
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const goalText=()=>andList(cfg.goals.map(g=>GOALS[g]));
 const AVOID={back:['plank','push']};
-const EYES={id:'eyes',k:'e',n:'Eye break',t:20,h:'Look at something at least six metres away. Let your eyes go soft and blink a few times.'};
+const SRC={
+ nhsSit:['NHS: Sitting exercises','https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/'],
+ nhsFlex:['NHS: Flexibility exercises','https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/'],
+ nhsStr:['NHS: Strength exercises','https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/strength-exercises/'],
+ nhsBal:['NHS: Balance exercises','https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/balance-exercises/'],
+ posture:['NHS: Common posture mistakes and fixes','https://healthwell.eani.org.uk/node/2901'],
+ ouh:['Oxford University Hospitals NHS: neck and shoulder exercises','https://research.ndorms.ox.ac.uk/prove/exercises.php'],
+ ouhDesk:['Oxford University Hospitals NHS: stretching exercises','https://www.ouh.nhs.uk/media/reoho202/video-transcript.pdf'],
+ berks:['Berkshire Healthcare NHS: thoracic back pain exercises','https://www.berkshirehealthcare.nhs.uk/media/168318/thoracic_back_pain_leaflet.pdf'],
+ southTees:['South Tees Hospitals NHS: back exercises','https://www.southtees.nhs.uk/?p=32072'],
+ southTeesDoor:['South Tees Hospitals NHS: chest stretch in a doorway','https://www.southtees.nhs.uk/?p=29944'],
+ leeds:['Leeds Teaching Hospitals NHS: chest and upper back stretches','https://www.leedsth.nhs.uk/patients/resources/physiotherapy-exercises-for-breast-pain-with-chest-wall-musculoskeletal-symptoms/'],
+ hlbc:['HealthLink BC: chest and shoulder stretch','https://www.healthlinkbc.ca/healthwise/chest-and-shoulder-stretch'],
+ cuh:['Cambridge University Hospitals NHS: stretches for back pain','https://www.cuh.nhs.uk/patient-information/stretches-back-pain-management-programme/'],
+ vaBack:['Versus Arthritis: exercises for the back','https://versusarthritis.org/about-arthritis/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-back'],
+ vaHand:['Versus Arthritis: exercises for the hands and wrists','https://versusarthritis.org/about-arthritis/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-fingers-hands-and-wrists'],
+ bhfStretch:['British Heart Foundation: stretching exercises','https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/stretching-exercises'],
+ bhfChair:['British Heart Foundation: chair-based exercises','https://www.bhf.org.uk/heart-matters-magazine/activity/chair-based-exercises'],
+ uhcw:['University Hospitals Coventry and Warwickshire NHS: exercise handbook','https://www.uhcw.nhs.uk/download/clientfiles/files/Patient%20Information%20Leaflets/Clinical%20Support%20Services/Therapies/Physiotherapy/Exercise%20Handbook.pdf'],
+ eyes:['The 20-20-20 rule for screen eye strain','https://www.medicalnewstoday.com/articles/321536.php']
+};
+const EYES={id:'eyes',a:'eyes',src:'eyes',k:'e',n:'Eye break',t:20,h:'Look at something at least six metres away. Let your eyes go soft and blink a few times.'};
 const DEF={every:45,mode:'mix',len:3,start:'09:00',end:'17:30',wk:true,snd:true,warn:true,pop:true,mini:false,goals:[],lvl:2};
 const store={get(k,d){try{const v=localStorage.getItem('limber.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('limber.'+k,JSON.stringify(v))}catch(e){}}};
 let cfg={...DEF,...store.get('cfg',{})};
@@ -437,7 +544,7 @@ const total=r=>r.reduce((a,m)=>a+m.t,0);
 
 function show(v){if(v!=='due')host.badge('');if(v==='due'||v==='break')setView(false);view=v;if(v!=='break')LimberFig.play(v);for(const[k,id]of[['idle','#vIdle'],['due','#vDue'],['break','#vBreak'],['done','#vDone']])$(id).hidden=k!==v;$('#stage').classList.toggle('brk',v==='break');render()}
 function becomeDue(){routine=build();show('due');chime();host.notify('Time for a desk break: '+routine.length+' moves, about '+Math.max(1,Math.round(total(routine)/60))+' minutes. Open Limber to start.');if(cfg.pop)host.show();host.badge('!');document.title='Break time · Limber'}
-function startMove(){const m=routine[idx];LimberFig.play(m.id);used[m.id]=Date.now();left=m.t*1000;endAt=Date.now()+left;running=true;halfDone=false;save();render();tick();kick()}
+function startMove(){const m=routine[idx];LimberFig.play(m.id,{kind:m.k,pin:m.pin,glow:(m.a||'').split(' ').filter(Boolean)});used[m.id]=Date.now();left=m.t*1000;endAt=Date.now()+left;running=true;halfDone=false;save();render();tick();kick()}
 function finish(){running=false;const k=day();log[k]=(log[k]||0)+1;log['m'+k]=(log['m'+k]||0)+total(routine);save();
  const all=Object.keys(log).filter(x=>x[0]!=='m').reduce((a,x)=>a+(log[x]||0),0);$('#doneKofi').hidden=all%10!==0;show('done');chime(2);
  const n=log[k];$('#doneMsg').textContent=n===1?'First break of the day. Nice.':n+' breaks today. Nice work.';schedule()}
@@ -460,6 +567,11 @@ $('#backBtn').onclick=()=>show('idle');
 function setView(open){const sec=$('#settings');if(sec.hidden===!open)return;document.body.classList.toggle('setv',open);sec.hidden=!open;const b=$('#setBtn');b.textContent=open?'Done':'Settings';b.setAttribute('aria-expanded',String(open));window.scrollTo(0,0);if(!open)b.focus({preventScroll:true})}
 $('#setBtn').onclick=()=>setView($('#settings').hidden);
 $('#setDone').onclick=()=>setView(false);
+const HEALTH='health-1';
+function hello(show){const h=$('#hello');h.hidden=!show;if(show){h.querySelector('.hbox').scrollTop=0;setTimeout(()=>$('#helloOk').focus({preventScroll:true}),50)}}
+$('#helloOk').onclick=()=>{store.set('ack',HEALTH);hello(false)};
+$('#healthBtn').onclick=()=>hello(true);
+if(store.get('ack','')!==HEALTH)hello(true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setView(false)});
 
 /* settings */
@@ -476,6 +588,11 @@ $('#cWk').checked=cfg.wk;$('#cWk').onchange=e=>{cfg.wk=e.target.checked;save();t
 for(const[id,k]of[['cWarn','warn'],['cPop','pop']]){$('#'+id).checked=cfg[k];$('#'+id).onchange=e=>{cfg[k]=e.target.checked;save()}}
 $('#cSnd').checked=cfg.snd;$('#cSnd').onchange=e=>{cfg.snd=e.target.checked;save();if(cfg.snd)chime(1)};
 
+function renderSrc(m){const el=$('#moveSrc');el.textContent='';
+ if(m.c){const b=document.createElement('b');b.textContent='Take care: ';el.append(b,m.c+' ')}
+ const s=SRC[m.src];
+ if(s){el.append(m.based?'Based on ':'Source: ');const a=document.createElement('a');a.href=s[1];a.target='_blank';a.rel='noopener';a.textContent=s[0];el.append(a,'.')}
+ else el.append('A common desk move rather than one from a health guide, so take it gently.')}
 function streak(){let n=0;const d=new Date();if(!log[day(d)])d.setDate(d.getDate()-1);for(let i=0;i<400;i++){if(workday(d)){if(log[day(d)])n++;else break}d.setDate(d.getDate()-1)}return n}
 function weekMins(){let s=0;const d=new Date();for(let i=0;i<7;i++){s+=log['m'+day(d)]||0;d.setDate(d.getDate()-1)}return Math.round(s/60)}
 
@@ -484,6 +601,7 @@ function render(){
   const ul=$('#prev');ul.textContent='';for(const m of routine){const li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');b.textContent=m.n;sp.textContent=m.t+' sec'+(m.side?' · both sides':'');li.append(b,sp);ul.append(li)}}
  if(view==='break'&&routine[idx]){const m=routine[idx];$('#moveTag').textContent='Move '+(idx+1)+' of '+routine.length;$('#moveName').textContent=m.n;$('#moveHow').textContent=m.h;
   $('#dots').innerHTML=routine.map((_,i)=>'<i class="'+(i<idx?'on':i===idx?'now':'')+'"></i>').join('');
+  renderSrc(m);
   $('#holdBtn').textContent=running?'Pause':'Resume';$('#nextBtn').textContent=idx===routine.length-1?'Finish':'Next move'}
  $('#pauseBtn').textContent=st.paused?'Resume reminders':'Pause';
  $('#sToday').textContent=log[day()]||0;const sk=streak();$('#sStreak').textContent=sk;$('#sMins').textContent=weekMins();

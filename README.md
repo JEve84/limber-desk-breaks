@@ -36,8 +36,21 @@ Not sure which Mac you have? Apple menu > About This Mac: "Chip" means Apple sil
 ## Privacy
 Limber has no account and makes no internet connections. Your settings and stats stay on your own computer. See [PRIVACY.md](PRIVACY.md).
 
-## A note on safety
-Limber offers general wellbeing movements, not medical advice. Stretch to a comfortable tension, never to pain. Stop any move that hurts, and skip anything your doctor or physiotherapist has told you to avoid.
+## Health and safety
+Limber offers gentle stretches and light exercise for general wellbeing. It isn't medical advice, and it doesn't replace advice from a doctor or physiotherapist. The first time it opens, Limber shows this guidance, and you can find it again any time under Settings > Health guidance.
+
+- Check with a health professional first if you have pain, an injury or a condition affecting your joints, muscles, back or neck; have had recent surgery or a joint replacement; are pregnant or have recently given birth; or have a heart condition, high blood pressure, osteoporosis, or problems with balance or dizziness.
+- Stretch to a mild, comfortable tension, never to pain, and don't bounce.
+- Stop straight away if you feel pain, dizziness or faintness, chest pain, unusual breathlessness, or numbness or tingling. If symptoms don't go away, get medical advice (in the UK, NHS 111). In an emergency, call your local emergency number (999 in the UK).
+
+## Where the moves come from
+Most of Limber's moves follow public guidance from the NHS and other health organisations, and each one shows its source while you do it. Moves without a specific source are marked as such, worded gently, and carry a caution where needed. Sources used:
+
+- NHS: [sitting](https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/), [flexibility](https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/), [strength](https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/strength-exercises/) and [balance](https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/balance-exercises/) exercises, and [common posture mistakes and fixes](https://healthwell.eani.org.uk/node/2901)
+- NHS hospital physiotherapy leaflets: [Oxford University Hospitals](https://research.ndorms.ox.ac.uk/prove/exercises.php), [Berkshire Healthcare](https://www.berkshirehealthcare.nhs.uk/media/168318/thoracic_back_pain_leaflet.pdf), [South Tees](https://www.southtees.nhs.uk/?p=29944), [Leeds Teaching Hospitals](https://www.leedsth.nhs.uk/patients/resources/physiotherapy-exercises-for-breast-pain-with-chest-wall-musculoskeletal-symptoms/), [Cambridge University Hospitals](https://www.cuh.nhs.uk/patient-information/stretches-back-pain-management-programme/) and [University Hospitals Coventry and Warwickshire](https://www.uhcw.nhs.uk/download/clientfiles/files/Patient%20Information%20Leaflets/Clinical%20Support%20Services/Therapies/Physiotherapy/Exercise%20Handbook.pdf)
+- [Versus Arthritis](https://versusarthritis.org/about-arthritis/exercising-with-arthritis/exercises-for-healthy-joints/exercises-for-the-back), the [British Heart Foundation](https://www.bhf.org.uk/heart-matters-magazine/activity/chair-based-exercises) and [HealthLink BC](https://www.healthlinkbc.ca/healthwise/chest-and-shoulder-stretch)
+
+Limber's moves have not been reviewed by a physiotherapist.
 
 ## Say thanks
 Limber is free. If it helps you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/jthenerd).

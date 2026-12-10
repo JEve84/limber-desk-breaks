@@ -12,13 +12,13 @@ Follow Limber, a friendly bendy character, as he acts out each move, with a time
 
 Limber only reminds you during your working hours, sits quietly in the system tray, and keeps everything on your own computer. No account, no tracking, no internet connection needed.
 
-Limber offers general wellbeing movements, not medical advice. Stretch to a comfortable tension, never to pain.
+Most moves are based on public guidance from the NHS and other health organisations, and each shows its source. Limber offers general wellbeing movements, not medical advice. Stretch to a comfortable tension, never to pain.
 
 ## Features (one per line, up to 20)
 Reminders every 30 to 90 minutes, only during your working hours
 A heads-up notification a minute before each break
 2 to 5 minute guided routines from 48 desk-friendly moves
-An animated character demonstrates every move
+An animated character demonstrates every move, highlighting the area it works
 Goals: posture, running, skiing, swimming, back care, flexibility
 Gentle, standard or deeper intensity
 Mini mode tucks Limber into a corner of your screen
@@ -26,7 +26,7 @@ Daily breaks, streaks and minutes moved this week
 Works offline, with no account and no data collected
 
 ## What's new in this version
-First Microsoft Store release.
+Clearer demonstrations: Limber now highlights the area each move works and shows which way to move, with slower, held positions. Each move shows the NHS or other health guidance it is based on, and Limber now shows health and safety guidance the first time it opens.
 
 ## Search terms (up to 7)
 stretch
