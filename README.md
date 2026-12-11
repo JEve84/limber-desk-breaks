@@ -6,18 +6,31 @@ Little breaks, big difference. Limber nudges you away from your screen through t
 
 ## Download
 
+**On Windows?** Get [Limber from the Microsoft Store](https://apps.microsoft.com/detail/9PNVWZVHHCB6). It's signed by Microsoft and updates itself.
+
 | Computer | Download |
 |---|---|
-| Windows 10 or 11 | [Limber-Windows-Setup.exe](../../releases/latest/download/Limber-Windows-Setup.exe) |
+| Windows 10 or 11 | [Microsoft Store](https://apps.microsoft.com/detail/9PNVWZVHHCB6) (recommended), or the installer: [Limber-Windows-Setup.exe](../../releases/latest/download/Limber-Windows-Setup.exe) |
 | Mac with Apple silicon (M1 or later) | [Limber-Mac-AppleSilicon.zip](../../releases/latest/download/Limber-Mac-AppleSilicon.zip) |
 | Mac with an Intel chip | [Limber-Mac-Intel.zip](../../releases/latest/download/Limber-Mac-Intel.zip) |
 
 Not sure which Mac you have? Apple menu > About This Mac: "Chip" means Apple silicon, "Processor" means Intel.
 
 ### Installing on Windows
+**From the Microsoft Store (recommended)**
+1. Open [Limber on the Microsoft Store](https://apps.microsoft.com/detail/9PNVWZVHHCB6) and click **Get** or **Install**.
+2. Open Limber from the Start menu. It lives in the system tray, next to the clock. Right-click the tray icon to quit.
+3. To have it start with Windows, check it's switched on in **Settings > Apps > Startup**.
+4. The Store keeps Limber up to date for you, and there's no security warning to click through.
+
+The Store listing is unlisted, so Limber won't appear if you search the Store. Use the link above.
+
+**Or with the installer**
 1. Run `Limber-Windows-Setup.exe`.
-2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. (Limber isn't code-signed yet, so Windows doesn't recognise it.)
+2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. (The installer isn't code-signed, so Windows doesn't recognise it. The Store version is signed by Microsoft.)
 3. Limber lives in the system tray, next to the clock, and starts with Windows. Right-click the tray icon to quit.
+
+**Switching from the installer to the Store version?** Uninstall the old one first in **Settings > Apps**, so you don't get two Limbers in the tray. Your settings and streaks may not carry over.
 
 ### Installing on a Mac
 1. Double-click the zip, then drag **Limber** into your Applications folder.
