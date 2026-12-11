@@ -45,6 +45,7 @@ function trayMenu() {
     { type: 'separator' }
   ];
   if (loginSupported) items.push({ label: loginLabel, type: 'checkbox', checked: openAtLogin(), click: (i) => { setOpenAtLogin(i.checked); appMenu(); } });
+  items.push({ label: 'Buy me a coffee on Ko-fi…', click: () => openOutside('https://ko-fi.com/jthenerd') });
   items.push({ label: 'Quit Limber', click: () => { quitting = true; app.quit(); } });
   return Menu.buildFromTemplate(items);
 }
