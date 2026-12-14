@@ -17,7 +17,7 @@ Most moves are based on public guidance from the NHS and other health organisati
 ## Features (one per line, up to 20)
 Reminders every 30 to 90 minutes, only during your working hours
 A heads-up notification a minute before each break
-2 to 5 minute guided routines from 48 desk-friendly moves
+2 to 5 minute guided routines from 62 desk-friendly moves
 An animated character demonstrates every move, highlighting the area it works
 Goals: posture, running, skiing, swimming, back care, flexibility
 Gentle, standard or deeper intensity
@@ -26,7 +26,7 @@ Daily breaks, streaks and minutes moved this week
 Works offline, with no account and no data collected
 
 ## What's new in this version
-Clearer demonstrations: Limber now highlights the area each move works and shows which way to move, with slower, held positions. Each move shows the NHS or other health guidance it is based on, and Limber now shows health and safety guidance the first time it opens.
+14 new standing moves, including golf swings, plié squats, arm swings and hip circles, for 62 in all. Breaks now repeat moves much less often, and an optional 5-second pause between moves gives you time to get ready. Clearer demonstrations: Limber now highlights the area each move works and shows which way to move, with slower, held positions. Each move shows the NHS or other health guidance it is based on, and Limber now shows health and safety guidance the first time it opens.
 
 ## Search terms (up to 7)
 stretch

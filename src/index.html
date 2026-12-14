@@ -46,6 +46,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .lede{font-size:17px}.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--ink);color:var(--field);margin-bottom:12px}
 .dots{display:flex;gap:6px;margin:14px 0}.dots i{flex:1;height:6px;border-radius:3px;background:var(--track)}.dots i.on{background:var(--ink)}.dots i.now{background:var(--coral)}
 .how{font-size:17px}.src{font-size:14px;margin:-.5em 0 1.1em;color:var(--mute)}.src a{color:inherit;font-weight:600;text-underline-offset:3px}.src b{color:var(--ink)}
+#vBreak.prep #moveTag{background:#b52e1c;color:#fff}
 .kofi{font-size:15px;margin:-.4em 0 1.1em}.kofi a{color:inherit;font-weight:600;text-underline-offset:3px}
 .thanks{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 18px}
 .thanks p{flex:1 1 240px;margin:0;font-size:15px;line-height:1.45}
@@ -181,11 +182,12 @@ label.c input{flex:none;width:22px;height:22px;accent-color:var(--coral)}
    <label class="f">Working day ends<input type="time" id="cEnd"></label>
    <div><label class="c"><input type="checkbox" id="cWk"> Weekdays only</label><label class="c"><input type="checkbox" id="cSnd"> Chime when it's time</label></div>
    <div><label class="c"><input type="checkbox" id="cWarn"> Heads-up a minute before</label><label class="c"><input type="checkbox" id="cPop"> Bring Limber forward at break time</label></div>
+   <div><label class="c"><input type="checkbox" id="cReady"> 5-second pause to get ready between moves</label></div>
   </div>
   <div class="note" id="goalNote" style="margin-top:16px"></div>
   <p class="note" id="runNote" style="margin-top:8px"></p>
   <div class="thanks" style="margin-top:20px"><p>Limber is free to use. If it helps, you can support it on Ko-fi.</p><a class="cupbtn" href="https://ko-fi.com/jthenerd" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c0 1 1 1 1 2M12 3.5c0 1 1 1 1 2"/></svg>Buy me a coffee</a></div>
-  <p class="note" style="margin-top:12px">Limber version 1.3.2 · <button class="linkbtn" id="healthBtn">Health guidance</button></p>
+  <p class="note" style="margin-top:12px">Limber version 1.4.0 · <button class="linkbtn" id="healthBtn">Health guidance</button></p>
   <div class="setfoot"><button class="go" id="setDone">Done</button></div>
  </div>
 </section>
@@ -283,6 +285,20 @@ const LimberFig=(()=>{
   latdesk:f(STD,[[{hx:100,TL:[138,116],TR:[142,116]},400],[{hx:74,t:78,h:10,TL:[164,115],TR:[168,115],bs:1},1500]]),
   pointflex:f(SS,[[{t:-6,LL:[88,88],RL:[90,90],fa:[95,95],L:[20,10],R:[20,10]},700],[{t:-6,LL:[88,88],RL:[90,90],fa:[172,172],L:[20,10],R:[20,10]},700]]),
   flutter:f(SS,[[{t:-14,LL:[96,100],RL:[78,82],fa:[100,80],L:[-12,0],R:[-12,0]},90],[{t:-14,LL:[78,82],RL:[96,100],fa:[80,100],L:[-12,0],R:[-12,0]},90]]),
+  bounce:f(STS,[[{},140],[{hy:108,fa:[62,62]},140]]),
+  bodywave:f(STS,[[{t:-8,cv:6,h:-8},500],[{t:2,cv:-2,hx:94},350],[{t:7,cv:-6,hx:97,h:6,hy:115,LL:[8,-8],RL:[8,-8]},500],[{},350]]),
+  armswing:f(STS,[[{L:[105,115],R:[100,110],LL:[4,-4],RL:[4,-4]},420],[{L:[-35,-30],R:[-40,-35]},420]]),
+  trunktwist:f(STF,[[{},300],[{sw:6,h:-12,hd:-3,fx:-3,L:[-35,-25],R:[-15,-80]},550],[{},300],[{sw:6,h:12,hd:3,fx:3,R:[35,25],L:[15,80]},550]]),
+  deadarms:f(STF,[[{sw:8,h:-8,fx:-3,L:[-50,-70],R:[-30,-60]},380],[{sw:8,h:8,fx:3,R:[50,70],L:[30,60]},380]]),
+  golf:f(STF,[[{TL:[128,56],TR:[131,54],sw:7,h:-6,t:-2},650],[{TL:[99,116],TR:[101,116]},220],[{TL:[72,56],TR:[69,54],sw:7,h:6,t:2},650],[{TL:[99,116],TR:[101,116]},220]]),
+  tiptoe:f(STS,[[{L:[-8,-4],R:[-6,-2]},350],[{hy:105,fa:[45,45],L:[158,168],R:[152,164]},450]]),
+  hipcircle:f({...STF,L:[-45,45],R:[45,-45]},[[{hx:94,LL:[2,2],RL:[8,8]},260],[{hx:100,hy:115},260],[{hx:106,LL:[-8,-8],RL:[-2,-2]},260],[{hx:100,hy:110},260]]),
+  plie:f({...STF,L:[-45,45],R:[45,-45]},[[{hy:116,LL:[-22.9,-21],RL:[22.9,21]},400],[{hy:134,LL:[-67.9,10.2],RL:[67.9,-10.2]},600]]),
+  stepback:f(STF,[[{},300],[{hy:118,tfl:.6,LL:[-.4,1.8],RL:[4,4],tfr:.92,L:[-95,-95],R:[95,95]},700],[{},300],[{hy:118,tfr:.6,RL:[.4,-1.8],LL:[-4,-4],tfl:.92,L:[-95,-95],R:[95,95]},700]]),
+  wavelunge:f(STS,[[{},350],[{hx:90,hy:138,t:-4,cv:3,LL:[-5.6,-80.1],RL:[73.6,-5.6],fa:[65,90],L:[172,178],R:[176,182]},700],[{},350],[{hx:90,hy:138,t:-4,cv:3,LL:[73.7,3.9],RL:[-15.7,-78.2],fa:[90,65],L:[172,178],R:[176,182]},700]]),
+  splitsquat:f(STS,[[{hy:118,LL:[-.2,-43.8],RL:[30.2,14.3],fa:[65,90],hh:1},400],[{hx:88,hy:142,LL:[24,-81.8],RL:[80,-7.1],fa:[65,90],hh:1},600]]),
+  curtsy:f({...STF,L:[-30,130],R:[30,-130]},[[{},250],[{hx:108,hy:114,LL:[-19.1,1.3],RL:[18.2,6]},350],[{hx:110,hy:124,tfl:.8,LL:[33.1,31.1],RL:[38,-28.5]},600],[{},250],[{hx:92,hy:114,LL:[-18.2,-6],RL:[19.1,-1.3]},350],[{hx:90,hy:124,tfr:.8,LL:[-38,28.5],RL:[-33.1,-31.1]},600]]),
+  slreach:f(STD,[[{hx:104,TL:[134,116]},500],[{hx:96,hy:116,t:62,h:10,LL:[24.7,-11.3],RL:[-70,-72],fa:[90,10],TL:[136,116],R:[8,4]},1300]]),
   eyes:f(SF,[[{},600],[{ex:2.6},1400]])
  };
  const lerp=(a,b,k)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*k):a+(b-a)*k;
@@ -440,7 +456,21 @@ const MOVES=[
  {id:'latdesk',a:'side upperarms',src:'leeds',k:'s',g:'swim flex post',n:'Desk lat stretch',t:40,h:'Stand an arm\'s length from the desk with your hands on the edge. Step back and hinge forward, letting your chest sink between your arms until you feel it along your sides.'},
  {id:'pointflex',a:'ankles',src:'nhsSit',k:'s',g:'swim run',n:'Toe point and flex',t:30,h:'Sit tall with both legs straight out. Point your toes away as far as they go, hold, then pull them back towards you. Keep switching slowly.'},
  {id:'flutter',a:'thighs core',c:"Keep the kicks small and stop if your lower back aches.",k:'x',g:'swim ski',n:'Seated flutter kicks',t:30,h:'Sit near the front of your chair and lean back slightly, holding the seat. Lift both feet a little and kick them up and down in small, quick movements.'},
- {id:'squat',pin:'hip',a:'thighs hips',src:'nhsStr',g:'ski run',k:'x',n:'Mini squats',t:40,h:'Feet hip-width apart, hands on hips. Sit back a little way as if reaching for the chair, then stand.'}
+ {id:'squat',pin:'hip',a:'thighs hips',src:'nhsStr',g:'ski run',k:'x',n:'Mini squats',t:40,h:'Feet hip-width apart, hands on hips. Sit back a little way as if reaching for the chair, then stand.'},
+ {id:'bounce',a:'shins ankles',k:'x',g:'run ski',n:'Heel bounces',t:30,h:"Stand tall with soft knees. Lift your heels a little and let them drop softly, in a quick, gentle rhythm. Keep your toes on the floor, so it's a bounce, not a jump."},
+ {id:'bodywave',pin:'head',a:'torso',c:"Keep the movement small, and stop if it bothers your back.",k:'x',g:'back flex',n:'Standing body waves',t:30,h:'Stand with soft knees. Slowly roll a wave down your body: chest forward, then belly, then hips, then start again. Keep it small and smooth.'},
+ {id:'armswing',pin:'handR',a:'shoulders',k:'x',g:'swim ski post',n:'Arm swings',t:30,h:'Stand tall with soft knees. Swing both arms forward to shoulder height, then back behind you, in an easy rhythm.'},
+ {id:'trunktwist',a:'upperback',src:'nhsSit',based:1,k:'x',g:'back ski swim',n:'Standing trunk twists',t:30,h:'Stand with feet hip-width apart and knees soft. Fold your arms across your chest and turn your upper body to one side, then the other, in a slow rhythm. Keep your hips facing forward.'},
+ {id:'deadarms',a:'torso shoulders',k:'x',g:'back',n:'Loose arm twists',t:30,h:'Stand with soft knees and let your arms hang completely loose. Turn your body from side to side and let your arms swing around you, flopping gently against your body.'},
+ {id:'golf',pin:'handR',a:'torso shoulders',k:'x',g:'back ski',n:'Golf swings',t:30,h:'Stand with feet hip-width apart, knees soft and hands clasped in front of you. Swing them slowly up to one side and through to the other, turning your body as if swinging a golf club.'},
+ {id:'tiptoe',pin:'handR',a:'shins shoulders',src:'nhsStr',based:1,c:"Stand close to your desk so you can steady yourself.",k:'x',g:'run post swim',n:'Tiptoe arm swings',t:30,h:'Stand tall. Swing your arms up overhead as you rise onto your toes, then lower your heels as your arms swing down. Move slowly and smoothly.'},
+ {id:'hipcircle',pin:'hip',a:'hips lowerback',k:'x',g:'back flex',n:'Hip circles',t:30,h:'Stand with feet hip-width apart, hands on your hips and knees soft. Draw slow circles with your hips, keeping your shoulders fairly still. Change direction halfway.'},
+ {id:'plie',pin:'hip',a:'thighs hips',c:"Only go as low as your knees are comfortable, and keep them in line with your toes.",k:'x',g:'ski run flex',n:'Plié squats',t:40,h:'Stand with your feet wide and toes turned out, hands on your hips. Bend your knees out over your toes to lower a little way, keeping your back tall, then rise.'},
+ {id:'stepback',a:'thighs chest',c:"Keep the step small, and stay close to your desk in case you need it.",k:'x',g:'post ski run',n:'Step back and open',t:40,h:'Step one foot back into a small, comfortable lunge as you open your arms wide at shoulder height. Step back in as your arms come down, then switch legs.'},
+ {id:'wavelunge',pin:'handR',a:'thighs hips shoulders',c:"Only lower as far as is comfortable for your knees, and stay close to your desk for balance.",k:'x',hard:1,g:'ski run',n:'Reverse lunge with wave',t:40,h:'Step one foot back and lower into a lunge, sweeping both arms up overhead. Push back up to standing as your arms float down, then switch legs.'},
+ {id:'splitsquat',pin:'hip',a:'thighs hips',c:"No jumping: keep both feet on the floor, and only lower as far as is comfortable for your knees.",k:'x',hard:1,side:1,g:'ski run',n:'Split squats',t:40,h:'Stand in a long stride, one foot forward, hands on your hips. Bend both knees to lower your back knee towards the floor, then push back up. Switch legs halfway.'},
+ {id:'curtsy',pin:'hip',a:'thighs hips',c:"Step rather than jump, keep the movement small, and stop if your knees or hips complain.",k:'x',hard:1,g:'ski',n:'Side step to curtsy',t:40,h:'Step out wide to one side, then cross your other leg behind you and bend both knees into a small curtsy. Step back to the middle and repeat to the other side.'},
+ {id:'slreach',pin:'footR',a:'thighL hips',src:'nhsBal',based:1,c:"Keep a hand on the desk, and only hinge as far as you can keep your balance.",k:'x',hard:1,side:1,g:'ski run',n:'Single-leg reach',t:40,h:'Rest one hand on your desk. Balance on one leg with a soft knee, then hinge forward from your hips, reaching your free hand towards your shin as your other leg lifts behind you. Come up slowly.'},
 ];
 const GOALS={post:'posture',run:'running',ski:'skiing',swim:'swimming',back:'back care',flex:'flexibility'};
 const LVL={1:'gentle',2:'standard',3:'deeper'};
@@ -469,14 +499,14 @@ const SRC={
  eyes:['The 20-20-20 rule for screen eye strain','https://www.medicalnewstoday.com/articles/321536.php']
 };
 const EYES={id:'eyes',a:'eyes',src:'eyes',k:'e',n:'Eye break',t:20,h:'Look at something at least six metres away. Let your eyes go soft and blink a few times.'};
-const DEF={every:45,mode:'mix',len:3,start:'09:00',end:'17:30',wk:true,snd:true,warn:true,pop:true,mini:false,goals:[],lvl:2};
+const DEF={every:45,mode:'mix',len:3,start:'09:00',end:'17:30',wk:true,snd:true,warn:true,pop:true,ready:true,mini:false,goals:[],lvl:2};
 const store={get(k,d){try{const v=localStorage.getItem('limber.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('limber.'+k,JSON.stringify(v))}catch(e){}}};
 let cfg={...DEF,...store.get('cfg',{})};
 if(!Array.isArray(cfg.goals))cfg.goals=[];if(cfg.goal&&cfg.goal!=='gen'&&!cfg.goals.length)cfg.goals=[cfg.goal];delete cfg.goal;cfg.goals=cfg.goals.filter(g=>GOALS[g]);if(![1,2,3].includes(cfg.lvl))cfg.lvl=2;
 let st={nextAt:0,paused:false,...store.get('st',{})};
 let log=store.get('log',{});
 let used=store.get('used',{});
-let view='idle',routine=[],idx=0,endAt=0,left=0,running=false,halfDone=false,lastTray='',timer=0;
+let view='idle',routine=[],idx=0,endAt=0,left=0,running=false,prep=false,halfDone=false,lastTray='',timer=0;
 const save=()=>{store.set('cfg',cfg);store.set('st',st);store.set('log',log);store.set('used',used)};
 const pad=n=>String(n).padStart(2,'0');
 const day=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -551,11 +581,18 @@ function build(){
  while(t<target-10){const k=want[i++%want.length],g=gs.length?gs[gi++%gs.length]:null;const m=take(k==='s'?s:x,g)||(cfg.mode==='s'?null:take(k==='s'?x:s,g));if(!m)break;const mm={...m,t:hold(m)};out.push(mm);t+=mm.t;if(m.lvl===3&&++deep>=3)for(const l of[s,x])for(let q=l.length-1;q>=0;q--)if(l[q].lvl===3)l.splice(q,1)}
  out.push(EYES);return out}
 const total=r=>r.reduce((a,m)=>a+m.t,0);
+const PREP=5000;
+/* break length shown to people: the moves plus any get-ready pauses between them */
+const span=r=>total(r)+(cfg.ready?Math.max(0,r.length-1)*PREP/1000:0);
 
 function show(v){if(v!=='due')host.badge('');if(v==='due'||v==='break')setView(false);view=v;if(v!=='break')LimberFig.play(v);for(const[k,id]of[['idle','#vIdle'],['due','#vDue'],['break','#vBreak'],['done','#vDone']])$(id).hidden=k!==v;$('#stage').classList.toggle('brk',v==='break');render()}
-function becomeDue(){routine=build();show('due');chime();host.notify('Time for a desk break: '+routine.length+' moves, about '+Math.max(1,Math.round(total(routine)/60))+' minutes. Open Limber to start.');if(cfg.pop)host.show();host.badge('!');document.title='Break time · Limber'}
-function startMove(){const m=routine[idx];LimberFig.play(m.id,{kind:m.k,pin:m.pin,glow:(m.a||'').split(' ').filter(Boolean)});used[m.id]=Date.now();left=m.t*1000;endAt=Date.now()+left;running=true;halfDone=false;save();render();tick();kick()}
-function finish(){running=false;const k=day();log[k]=(log[k]||0)+1;log['m'+k]=(log['m'+k]||0)+total(routine);save();
+function becomeDue(){routine=build();show('due');chime();host.notify('Time for a desk break: '+routine.length+' moves, about '+Math.max(1,Math.round(span(routine)/60))+' minutes. Open Limber to start.');if(cfg.pop)host.show();host.badge('!');document.title='Break time · Limber'}
+function playFig(m){LimberFig.play(m.id,{kind:m.k,pin:m.pin,glow:(m.a||'').split(' ').filter(Boolean)})}
+function startMove(){const m=routine[idx];if(!prep)playFig(m);prep=false;used[m.id]=Date.now();left=m.t*1000;endAt=Date.now()+left;running=true;halfDone=false;save();render();tick();kick()}
+/* optional 5-second pause before each move after the first: shows the next move so people can get into position */
+function startPrep(){const m=routine[idx];playFig(m);prep=true;left=PREP;endAt=Date.now()+left;running=true;halfDone=false;render();tick();kick()}
+function goNext(){if(++idx>=routine.length)finish();else if(cfg.ready)startPrep();else startMove()}
+function finish(){running=false;prep=false;const k=day();log[k]=(log[k]||0)+1;log['m'+k]=(log['m'+k]||0)+total(routine);save();
  const all=Object.keys(log).filter(x=>x[0]!=='m').reduce((a,x)=>a+(log[x]||0),0);$('#doneKofi').hidden=all%10!==0;show('done');chime(2);
  const n=log[k];$('#doneMsg').textContent=n===1?'First break of the day. Nice.':n+' breaks today. Nice work.';schedule()}
 function act(a){
@@ -571,8 +608,8 @@ $('#startBtn').onclick=()=>{idx=0;show('break');startMove()};
 $('#snoozeBtn').onclick=()=>act('snooze');
 $('#skipBtn').onclick=()=>{schedule();show('idle')};
 $('#holdBtn').onclick=()=>{if(running){left=endAt-Date.now();running=false}else{endAt=Date.now()+left;running=true}render();kick()};
-$('#nextBtn').onclick=()=>{if(++idx>=routine.length)finish();else startMove()};
-$('#endBtn').onclick=()=>{running=false;schedule();show('idle')};
+$('#nextBtn').onclick=()=>{if(prep)startMove();else goNext()};
+$('#endBtn').onclick=()=>{running=false;prep=false;schedule();show('idle')};
 $('#backBtn').onclick=()=>show('idle');
 function setView(open){const sec=$('#settings');if(sec.hidden===!open)return;document.body.classList.toggle('setv',open);sec.hidden=!open;const b=$('#setBtn');b.textContent=open?'Done':'Settings';b.setAttribute('aria-expanded',String(open));window.scrollTo(0,0);if(!open)b.focus({preventScroll:true})}
 $('#setBtn').onclick=()=>setView($('#settings').hidden);
@@ -595,7 +632,7 @@ for(const cb of document.querySelectorAll('.goals input')){cb.checked=cfg.goals.
 for(const[id,key]of Object.entries(F)){const el=$('#'+id);el.value=String(cfg[key]);el.onchange=()=>{const v=el.value;if(!v)return;cfg[key]=/^\d+$/.test(v)?+v:v;if(key==='every')schedule();if(key==='lvl')goalNote();save();lastTray='';tick()}}
 goalNote();
 $('#cWk').checked=cfg.wk;$('#cWk').onchange=e=>{cfg.wk=e.target.checked;save();tick()};
-for(const[id,k]of[['cWarn','warn'],['cPop','pop']]){$('#'+id).checked=cfg[k];$('#'+id).onchange=e=>{cfg[k]=e.target.checked;save()}}
+for(const[id,k]of[['cWarn','warn'],['cPop','pop'],['cReady','ready']]){$('#'+id).checked=cfg[k];$('#'+id).onchange=e=>{cfg[k]=e.target.checked;save()}}
 $('#cSnd').checked=cfg.snd;$('#cSnd').onchange=e=>{cfg.snd=e.target.checked;save();if(cfg.snd)chime(1)};
 
 function renderSrc(m){const el=$('#moveSrc');el.textContent='';
@@ -607,12 +644,12 @@ function streak(){let n=0;const d=new Date();if(!log[day(d)])d.setDate(d.getDate
 function weekMins(){let s=0;const d=new Date();for(let i=0;i<7;i++){s+=log['m'+day(d)]||0;d.setDate(d.getDate()-1)}return Math.round(s/60)}
 
 function render(){
- if(view==='due'){$('#dueMsg').textContent=routine.length+' moves, about '+Math.max(1,Math.round(total(routine)/60))+' minutes'+(cfg.lvl!==2?', '+(cfg.lvl===3?'deeper stretches':'gentle pace'):'')+(cfg.goals.length?', picked for '+goalText():'')+'.'+(cfg.goals.includes('back')?' Keep every move small and pain-free.':' No kit needed.');
+ if(view==='due'){$('#dueMsg').textContent=routine.length+' moves, about '+Math.max(1,Math.round(span(routine)/60))+' minutes'+(cfg.lvl!==2?', '+(cfg.lvl===3?'deeper stretches':'gentle pace'):'')+(cfg.goals.length?', picked for '+goalText():'')+'.'+(cfg.goals.includes('back')?' Keep every move small and pain-free.':' No kit needed.');
   const ul=$('#prev');ul.textContent='';for(const m of routine){const li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');b.textContent=m.n;sp.textContent=m.t+' sec'+(m.side?' · both sides':'');li.append(b,sp);ul.append(li)}}
- if(view==='break'&&routine[idx]){const m=routine[idx];$('#moveTag').textContent='Move '+(idx+1)+' of '+routine.length;$('#moveName').textContent=m.n;$('#moveHow').textContent=m.h;
+ if(view==='break'&&routine[idx]){const m=routine[idx];$('#moveTag').textContent=(prep?'Get ready · next is move ':'Move ')+(idx+1)+' of '+routine.length;$('#vBreak').classList.toggle('prep',prep);$('#moveName').textContent=m.n;$('#moveHow').textContent=m.h;
   $('#dots').innerHTML=routine.map((_,i)=>'<i class="'+(i<idx?'on':i===idx?'now':'')+'"></i>').join('');
   renderSrc(m);
-  $('#holdBtn').textContent=running?'Pause':'Resume';$('#nextBtn').textContent=idx===routine.length-1?'Finish':'Next move'}
+  $('#holdBtn').textContent=running?'Pause':'Resume';$('#nextBtn').textContent=prep?'Start now':idx===routine.length-1?'Finish':'Next move'}
  $('#pauseBtn').textContent=st.paused?'Resume reminders':'Pause';
  $('#sToday').textContent=log[day()]||0;const sk=streak();$('#sStreak').textContent=sk;$('#sMins').textContent=weekMins();
 }
@@ -621,11 +658,11 @@ const C=565.5;
 function tick(){
  const now=Date.now();let frac=0,trayT='',tip='';
  if(view==='break'){
-  const m=routine[idx];if(!m)return;const rem=running?endAt-now:left;
-  if(running&&m.side&&!halfDone&&rem<=m.t*500){halfDone=true;chime(1)}
-  $('#sideMsg').textContent=m.side?(rem<=m.t*500?'Now switch sides.':'Switch sides halfway.'):'';
-  $('#moveClock').textContent=fmt(rem);frac=1-rem/(m.t*1000);trayT='Break';tip=m.n;
-  if(running&&rem<=0){chime(1);if(++idx>=routine.length)finish();else startMove()}
+  const m=routine[idx];if(!m)return;const rem=running?endAt-now:left,dur=prep?PREP:m.t*1000;
+  if(running&&!prep&&m.side&&!halfDone&&rem<=m.t*500){halfDone=true;chime(1)}
+  $('#sideMsg').textContent=prep?'':m.side?(rem<=m.t*500?'Now switch sides.':'Switch sides halfway.'):'';
+  $('#moveClock').textContent=fmt(rem);frac=1-rem/dur;trayT='Break';tip=prep?'Get ready: '+m.n:m.n;
+  if(running&&rem<=0){chime(1);if(prep)startMove();else goNext()}
  }else if(view==='idle'){
   if(st.paused){$('#idleTag').textContent='Reminders paused';$('#clock').textContent='Paused';$('#idleMsg').textContent='No nudges until you resume.';trayT='Paused';tip='Reminders paused'}
   else if(!onDuty()){st.nextAt=0;const s=dutyStart();$('#idleTag').textContent='Off duty';$('#clock').textContent=s?pad(s.getHours())+':'+pad(s.getMinutes()):'Off';

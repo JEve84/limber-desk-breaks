@@ -40,7 +40,8 @@ The Store listing is unlisted, so Limber won't appear if you search the Store. U
 
 ## What it does
 - A nudge every 30 to 90 minutes during your working hours, with a heads-up a minute before.
-- A 2 to 5 minute guided routine from 48 desk-friendly moves, with a timer and side switches.
+- A 2 to 5 minute guided routine from 62 desk-friendly moves, with a timer and side switches.
+- An optional 5-second pause between moves, showing what's next so you can get ready.
 - Goals to tailor the moves: posture, running, skiing, swimming, back care and flexibility.
 - Gentle, standard or deeper intensity.
 - Mini mode to tuck Limber into a corner of your screen.
