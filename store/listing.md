@@ -26,7 +26,7 @@ Daily breaks, streaks and minutes moved this week
 Works offline, with no account and no data collected
 
 ## What's new in this version
-More accurate demonstrations: Limber now acts out body waves, arm swings, arm circles, trunk twists, golf swings, plié squats, loose arm twists, step backs, wave lunges and the desk pigeon stretch more like the real moves. A new move, standing twists with arms out, brings the total to 63. "Minutes moved this week" now starts again every Monday.
+More variety in every break: similar moves such as lunges, squats and twists now take turns, so they come up every other break instead of every time, and at the Deeper level the deeper stretches take turns too.
 
 ## Search terms (up to 7)
 stretch

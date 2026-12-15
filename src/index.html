@@ -187,7 +187,7 @@ label.c input{flex:none;width:22px;height:22px;accent-color:var(--coral)}
   <div class="note" id="goalNote" style="margin-top:16px"></div>
   <p class="note" id="runNote" style="margin-top:8px"></p>
   <div class="thanks" style="margin-top:20px"><p>Limber is free to use. If it helps, you can support it on Ko-fi.</p><a class="cupbtn" href="https://ko-fi.com/jthenerd" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c0 1 1 1 1 2M12 3.5c0 1 1 1 1 2"/></svg>Buy me a coffee</a></div>
-  <p class="note" style="margin-top:12px">Limber version 1.4.1 · <button class="linkbtn" id="healthBtn">Health guidance</button></p>
+  <p class="note" style="margin-top:12px">Limber version 1.4.2 · <button class="linkbtn" id="healthBtn">Health guidance</button></p>
   <div class="setfoot"><button class="go" id="setDone">Done</button></div>
  </div>
 </section>
@@ -570,18 +570,40 @@ if(window.deskBridge)setupMini();
 let ac;function chime(n=3){if(!cfg.snd)return;try{ac=ac||new AudioContext();const t0=ac.currentTime;[660,880,990].slice(0,n).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=t0+i*.16;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.start(t);o.stop(t+.55)})}catch(e){}}
 
 /* routine */
+/* Moves that work the body in a similar way. A break uses at most one move from each family, and a family used
+   in the last break is rested in this one where possible, so lunges and squats come every other break. */
+const FAM={lunge:['lunge','hipflex','wavelunge','splitsquat','curtsy','stepback','lateral','slreach'],squat:['squat','plie','chair','sit'],
+ twist:['twist','trunktwist','waisttwist','deadarms','golf'],fold:['fold','widefold','ham'],floor:['plank','push']};
+const famOf={};for(const f in FAM)for(const id of FAM[f])famOf[id]=f;
 function build(){
  const target=cfg.len*60,gs=cfg.goals,no=gs.flatMap(g=>AVOID[g]||[]),fitG=(m,g)=>(m.g||'').split(' ').includes(g);
  const L=cfg.lvl,ok=m=>!no.includes(m.id)&&!(m.lvl===3&&L<3)&&!(m.hard&&L===1);
- const pick=k=>MOVES.filter(m=>m.k===k&&ok(m)).map(m=>({m,s:(L===3&&m.lvl===3?-1e13:0)+(used[m.id]||0)+Math.random()*9e5})).sort((a,b)=>a.s-b.s).map(o=>o.m);
+ /* least recently used first; never-used moves get a random place near the front */
+ const pick=k=>MOVES.filter(m=>m.k===k&&ok(m)).map(m=>({m,s:(used[m.id]||Math.random()*1e6)})).sort((a,b)=>a.s-b.s).map(o=>o.m);
  const hold=m=>m.lvl===3?m.t:Math.max(15,Math.round(m.t*(L===1?.75:L===3?(m.k==='s'?1.5:1.25):1)/5)*5);
- /* list is least-recently-used first. Only the staler half is eligible, so a move is never picked again soon
-    just because it is one of the few that fit a goal (Flexibility has a single light exercise, for example). */
- const take=(list,g)=>{if(!list.length)return null;const w=Math.max(3,Math.ceil(list.length/2)),fresh=list.slice(0,w);let j=g?fresh.findIndex(m=>fitG(m,g)):-1;if(j<0&&gs.length)j=fresh.findIndex(m=>gs.some(q=>fitG(m,q)));return list.splice(Math.max(0,j),1)[0]};
+ /* families used in the last break: anything done within 20 minutes of the most recent move */
+ const last=Math.max(0,...Object.values(used)),rest=new Set(),inBreak=new Set();
+ for(const id in used)if(famOf[id]&&last&&used[id]>last-1200000)rest.add(famOf[id]);
+ /* Choose from the staler half of the list (so nothing comes back too soon), skipping families already in this
+    break or rested from the last one, preferring moves for the current goal, then picking at random with a lean
+    towards the moves done longest ago. Rules are relaxed one at a time if nothing is left. */
+ const take=(list,g,only)=>{if(!list.length)return null;
+  const base=only?list.filter(only):list;if(!base.length)return null;
+  const tries=[m=>!inBreak.has(famOf[m.id])&&!rest.has(famOf[m.id]),m=>!inBreak.has(famOf[m.id]),()=>true];
+  for(const okF of tries){const c=base.filter(m=>!famOf[m.id]||okF(m));if(!c.length)continue;
+   const fresh=c.slice(0,Math.max(3,Math.ceil(c.length/2)));let pool=g?fresh.filter(m=>fitG(m,g)):[];
+   if(!pool.length&&gs.length)pool=fresh.filter(m=>gs.some(q=>fitG(m,q)));if(!pool.length)pool=fresh;
+   const m=pool[Math.floor(Math.random()*Math.random()*pool.length)];list.splice(list.indexOf(m),1);if(famOf[m.id])inBreak.add(famOf[m.id]);return m}
+  return null};
  let gi=Math.floor(Math.random()*Math.max(1,gs.length));
  const s=pick('s'),x=pick('x'),want=cfg.mode==='s'?['s']:cfg.mode==='x'?['x','x','s']:['s','x'];
+ /* Deeper level: one deeper stretch in each break (taking turns), and at most two */
+ const isDeep=m=>m.lvl===3;
  const out=[];let t=EYES.t,i=0,deep=0;
- while(t<target-10){const k=want[i++%want.length],g=gs.length?gs[gi++%gs.length]:null;const m=take(k==='s'?s:x,g)||(cfg.mode==='s'?null:take(k==='s'?x:s,g));if(!m)break;const mm={...m,t:hold(m)};out.push(mm);t+=mm.t;if(m.lvl===3&&++deep>=3)for(const l of[s,x])for(let q=l.length-1;q>=0;q--)if(l[q].lvl===3)l.splice(q,1)}
+ while(t<target-10){const k=want[i++%want.length],g=gs.length?gs[gi++%gs.length]:null;
+  let m=null;if(L===3&&deep===0&&k==='s')m=take(s,g,isDeep);
+  if(!m)m=take(k==='s'?s:x,g,deep>=2?m=>!isDeep(m):null)||(cfg.mode==='s'?null:take(k==='s'?x:s,g,deep>=2?m=>!isDeep(m):null));
+  if(!m)break;if(isDeep(m))deep++;const mm={...m,t:hold(m)};out.push(mm);t+=mm.t}
  out.push(EYES);return out}
 const total=r=>r.reduce((a,m)=>a+m.t,0);
 const PREP=5000;
