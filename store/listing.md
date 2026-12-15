@@ -8,7 +8,7 @@ Little breaks, big difference.
 
 Limber nudges you away from your screen through the working day, then walks you through a quick routine of stretches and light exercise at your desk. No kit, no changing, just a few minutes.
 
-Follow Limber, a friendly bendy character, as he acts out each move, with a timer that tells you when to switch sides. Tailor your breaks for posture, running, skiing, swimming, back care or flexibility, and choose gentle, standard or deeper intensity.
+Follow Limber, a friendly bendy character, as it acts out each move, with a timer that tells you when to switch sides. Tailor your breaks for posture, running, skiing, swimming, back care or flexibility, and choose gentle, standard or deeper intensity.
 
 Limber only reminds you during your working hours, sits quietly in the system tray, and keeps everything on your own computer. No account, no tracking, no internet connection needed.
 
@@ -17,7 +17,7 @@ Most moves are based on public guidance from the NHS and other health organisati
 ## Features (one per line, up to 20)
 Reminders every 30 to 90 minutes, only during your working hours
 A heads-up notification a minute before each break
-2 to 5 minute guided routines from 62 desk-friendly moves
+2 to 5 minute guided routines from 63 desk-friendly moves
 An animated character demonstrates every move, highlighting the area it works
 Goals: posture, running, skiing, swimming, back care, flexibility
 Gentle, standard or deeper intensity
@@ -26,7 +26,7 @@ Daily breaks, streaks and minutes moved this week
 Works offline, with no account and no data collected
 
 ## What's new in this version
-14 new standing moves, including golf swings, plié squats, arm swings and hip circles, for 62 in all. Breaks now repeat moves much less often, and an optional 5-second pause between moves gives you time to get ready. Clearer demonstrations: Limber now highlights the area each move works and shows which way to move, with slower, held positions. Each move shows the NHS or other health guidance it is based on, and Limber now shows health and safety guidance the first time it opens.
+More accurate demonstrations: Limber now acts out body waves, arm swings, arm circles, trunk twists, golf swings, plié squats, loose arm twists, step backs, wave lunges and the desk pigeon stretch more like the real moves. A new move, standing twists with arms out, brings the total to 63. "Minutes moved this week" now starts again every Monday.
 
 ## Search terms (up to 7)
 stretch
